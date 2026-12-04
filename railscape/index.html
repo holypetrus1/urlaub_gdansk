@@ -55,7 +55,7 @@ const trains=[
  {name:'EUROSTAR e300',era:'EUROPE · 1994',body:'#d5d9d7',roof:'#c8d0d0',stripe:'#d2a52d',glass:'#1c3548',nose:'point',cars:4,detail:'euro'},
  {name:'ICE 4',era:'GERMANY · 2017',body:'#e9e9e5',roof:'#dfe2df',stripe:'#b51f2b',glass:'#1b3548',nose:'bullet',cars:4,detail:'ice4'}
 ];
-let W=0,H=0,DPR=1,tracks=[],active=null,nextAt=0,index=0,paused=false,last=0,elapsed=0;
+let W=0,H=0,DPR=1,tracks=[],activeTrains=[],nextAt=0,index=0,paused=false,last=0,elapsed=0;
 function resize(){
  W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2.5);
  canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
@@ -154,20 +154,38 @@ function drawTrain(t){
  return total;
 }
 function startTrain(force=false){
- if(!force&&active)return;
- const data=trains[index%trains.length],dir=(index%2===0)?1:-1,trackIndex=(index*5+2)%tracks.length;
+ // A track may host at most one train. Other tracks keep moving independently.
+ const occupied=new Set(activeTrains.map(t=>t.trackIndex));
+ const free=tracks.map((_,i)=>i).filter(i=>!occupied.has(i));
+ if(!free.length)return false;
+ const trackIndex=free[Math.floor(Math.random()*free.length)];
+ const data=trains[index%trains.length],dir=Math.random()<.5?1:-1;
  const scale=Math.max(.78,Math.min(1.35,W/1250)),carW=94*scale,total=(carW*data.cars+5*scale*(data.cars-1)+42*scale);
- active={data,dir,y:tracks[trackIndex],x:dir===1?-total-20:W+20,scale,total,trackIndex,speed:Math.max(28,Math.min(52,W*.035))};
- nameEl.textContent=data.name;eraEl.textContent=data.era;counterEl.textContent='LOCOMOTIVE '+String(index+1).padStart(2,'0')+' / 10';trackEl.textContent='TRACK '+String(trackIndex+1).padStart(2,'0');
+ const train={data,dir,y:tracks[trackIndex],x:dir===1?-total-20:W+20,scale,total,trackIndex,speed:Math.max(28,Math.min(52,W*.035))};
+ activeTrains.push(train);
+ nameEl.textContent=data.name;eraEl.textContent=data.era;
+ counterEl.textContent=activeTrains.length+' TRAIN'+(activeTrains.length===1?'':'S')+' ACTIVE';
+ trackEl.textContent='TRACK '+String(trackIndex+1).padStart(2,'0');
  index=(index+1)%trains.length;
+ return true;
 }
 function render(now){
  requestAnimationFrame(render);
  const dt=Math.min(.05,(now-last)/1000||0);last=now;
- if(!paused){elapsed+=dt;if(active){active.x+=active.dir*active.speed*dt;if((active.dir===1&&active.x>W+active.total+40)||(active.dir===-1&&active.x<-active.total-40)){active=null;nextAt=elapsed+2.6}}else if(elapsed>=nextAt){startTrain()}}
+ if(!paused){
+  elapsed+=dt;
+  for(const train of activeTrains)train.x+=train.dir*train.speed*dt;
+  activeTrains=activeTrains.filter(train=>!((train.dir===1&&train.x>W+train.total+40)||(train.dir===-1&&train.x<-train.total-40)));
+  // Irregular arrivals leave some tracks empty; traffic never queues on an occupied track.
+  if(elapsed>=nextAt){
+   if(activeTrains.length<Math.min(5,tracks.length))startTrain();
+   nextAt=elapsed+3.2+Math.random()*4.8;
+  }
+  counterEl.textContent=activeTrains.length+' TRAIN'+(activeTrains.length===1?'':'S')+' ACTIVE';
+ }
  background();tracks.forEach((y,i)=>drawTrack(y,i));
- // Train rides on top of its rail
- if(active)drawTrain(active);
+ // Independent trains, each on its own track
+ for(const train of activeTrains)drawTrain(train);
  // Subtle phosphor grain, deterministic and light
  for(let i=0;i<150;i++){const x=(i*97.13+Math.floor(now/180)*13)%W,y=(i*53.71+Math.floor(now/240)*7)%H;ctx.fillStyle=i%3===0?'rgba(214,199,161,.035)':'rgba(185,210,210,.025)';ctx.fillRect(x,y,1,1)}
 }
@@ -176,7 +194,7 @@ document.getElementById('nextBtn').addEventListener('click',()=>{startTrain(true
 async function fullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
 document.getElementById('fullBtn').addEventListener('click',fullscreen);
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('pauseBtn').click()}if(e.key.toLowerCase()==='f')fullscreen();if(e.key==='ArrowRight')document.getElementById('nextBtn').click()});
-startTrain();requestAnimationFrame(render);
+startTrain();nextAt=2.2;requestAnimationFrame(render);
 })();
 </script>
 </body></html>
