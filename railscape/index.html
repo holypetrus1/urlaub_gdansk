@@ -36,7 +36,7 @@ button:hover{border-color:rgba(229,184,120,.7);color:#f0d7b0}
 <div class="status"><strong>CONTINUOUS MOTION</strong><span id="counter">LOCOMOTIVE 01 / 10</span><br><span id="tracklabel">TRACK 04</span><br><span>SPEED <b id="speedValue" style="color:#e5c58e;font-weight:500">1.0×</b></span></div>
 <div class="caption"><div class="train-name" id="trainName">INTERCITY EXPRESS</div><div class="train-era" id="trainEra">GERMANY · 1991</div></div>
 <div class="controls"><button id="pauseBtn" type="button">Ⅱ &nbsp; PAUSE</button><button id="nextBtn" type="button">NEXT TRAIN ↗</button><button id="fullBtn" type="button">⛶ &nbsp; FULLSCREEN</button></div>
-<div class="hint">SPACE PAUSE&nbsp;&nbsp;·&nbsp;&nbsp; F FULLSCREEN</div>
+<div class="hint">SPACE PAUSE&nbsp;&nbsp;·&nbsp;&nbsp; F FULLSCREEN&nbsp;&nbsp;·&nbsp;&nbsp; +/- SPEED</div>
 <script>
 (()=>{
 'use strict';
@@ -131,7 +131,7 @@ function startTrain(force=false){
  if(!free.length)return false;
  const trackIndex=free[Math.floor(Math.random()*free.length)];
  const data=trains[index%trains.length],dir=Math.random()<.5?1:-1;
- const scale=Math.max(.78,Math.min(1.35,W/1250)),carW=94*scale,total=(carW*data.cars+5*scale*(data.cars-1)+42*scale);
+ const scale=Math.max(.78,Math.min(1.35,W/1250)),carW=94*scale,total=(carW*data.cars+5*scale*(data.cars-1)+58*scale);
  const train={data,dir,y:tracks[trackIndex],x:dir===1?-total-20:W+20,scale,total,trackIndex,speed:Math.max(28,Math.min(52,W*.035))};
  activeTrains.push(train);
  nameEl.textContent=data.name;eraEl.textContent=data.era;
