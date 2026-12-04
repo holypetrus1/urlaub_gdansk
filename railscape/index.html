@@ -78,7 +78,7 @@ const fleet=[
 {name:'NIGHTJET VECTRON',era:'AUSTRIA · 2023',kind:'loco',body:'#192d3b',roof:'#283b47',stripe:'#c6a86e',glass:'#152a3a',nose:'cab',profile:1.06,windows:3,cars:4,detail:'nightjet'},
 {name:'MAGLEV L0 SERIES',era:'JAPAN · FUTURE',kind:'emu',body:'#e8e9e6',roof:'#cdd5d4',stripe:'#b52c39',glass:'#17374c',nose:'longbullet',profile:.76,windows:10,cars:5,detail:'maglev'}
 ];
-let W=0,H=0,DPR=1,tracks=[],active=[],nextArrival=0,elapsed=0,last=0,paused=false,meanSpeed=1,sequence=0;
+let W=0,H=0,DPR=1,tracks=[],active=[],nextArrival=0,elapsed=0,last=0,paused=false,meanSpeed=1,sequence=0,simTime=0;
 function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,3);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);const n=W<650?7:9,top=H*.25,bottom=H*.78;tracks=Array.from({length:n},(_,i)=>top+(bottom-top)*i/(n-1));}
 addEventListener('resize',resize,{passive:true});resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -159,13 +159,13 @@ function drawTrain(t){
  ctx.restore();
 }
 function addTrain(force=false){
- const occupied=new Set(activeTrains.map(t=>t.trackIndex)),free=tracks.map((_,i)=>i).filter(i=>!occupied.has(i));if(!free.length)return false;
- const modelIndex=index%trains.length,data=trains[modelIndex],trackIndex=free[Math.floor(Math.random()*free.length)],dir=Math.random()<.5?1:-1,scale=Math.max(.72,Math.min(1.24,W/1450)),geometry=trainGeometry(data,scale),variation=1+.25*Math.sin(TAU*modelIndex/trains.length),base=Math.max(30,Math.min(55,W*.034)),cruise=base*speedMultiplier*variation;
- activeTrains.push({data,modelIndex,trackIndex,dir,y:tracks[trackIndex],x:dir===1?-geometry.total-30:W+30,total:geometry.total,geometry,scale,variation,base,currentSpeed:cruise,stopped:false,signalPassed:false});
- nameEl.textContent=data.name;eraEl.textContent=data.era;index=(index+1)%trains.length;return true;
+ const occupied=new Set(active.map(t=>t.trackIndex)),free=tracks.map((_,i)=>i).filter(i=>!occupied.has(i));if(!free.length)return false;
+ const modelIndex=sequence%fleet.length,data=fleet[modelIndex],trackIndex=free[Math.floor(Math.random()*free.length)],dir=Math.random()<.5?1:-1,scale=Math.max(.72,Math.min(1.24,W/1450)),geometry=trainGeometry(data,scale),variation=1+.25*Math.sin(TAU*modelIndex/fleet.length),base=Math.max(30,Math.min(55,W*.034)),cruise=base*meanSpeed*variation;
+ active.push({data,modelIndex,trackIndex,dir,y:tracks[trackIndex],x:dir===1?-geometry.total-30:W+30,total:geometry.total,geometry,scale,variation,base,currentSpeed:cruise,stopped:false,signalPassed:false});
+ $('trainName').textContent=data.name;$('trainEra').textContent=data.era;sequence=(sequence+1)%fleet.length;return true;
 }
 function updateTrain(t,dt,now){
- const sx=signalX(t.trackIndex,t.dir),state=signalState(t.trackIndex,now),front=t.dir===1?t.x+t.total:t.x,dist=t.dir===1?sx-front:front-sx,clearance=17*t.scale,desired=t.base*speedMultiplier*t.variation,stopX=t.dir===1?sx-clearance-t.total:sx+clearance;
+ const sx=signalX(t.trackIndex,t.dir),state=signalState(t.trackIndex,now),front=t.dir===1?t.x+t.total:t.x,dist=t.dir===1?sx-front:front-sx,clearance=17*t.scale,desired=t.base*meanSpeed*t.variation,stopX=t.dir===1?sx-clearance-t.total:sx+clearance;
  if(!t.signalPassed&&dist<=0)t.signalPassed=true;
  if(!t.signalPassed&&state==='red'){
   const remaining=dist-clearance;if(remaining<=0){t.x=stopX;t.currentSpeed=0;t.stopped=true;return}
@@ -176,9 +176,9 @@ function updateTrain(t,dt,now){
  t.stopped=false;t.x+=t.dir*t.currentSpeed*dt;
 }
 function updateHud(){ $('counter').textContent=active.length+' TRAIN'+(active.length===1?'':'S')+' IN MOTION';$('speedValue').textContent=meanSpeed.toFixed(2)+'×';}
-function render(now){requestAnimationFrame(render);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!paused){elapsed+=dt;for(const t of active)updateTrain(t,dt,now);active=active.filter(t=>!(t.dir===1&&t.x>W+t.total+50)&&!(t.dir===-1&&t.x<-t.total-50));if(elapsed>=nextArrival){if(active.length<Math.min(5,tracks.length))addTrain();nextArrival=elapsed+2.7+Math.random()*4.9}updateHud()}background();drawInfrastructure(simTime);tracks.forEach(drawTrack);active.forEach(drawTrain);
+function render(now){requestAnimationFrame(render);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!paused){elapsed+=dt;simTime+=dt*1000;for(const t of active)updateTrain(t,dt,simTime);active=active.filter(t=>!(t.dir===1&&t.x>W+t.total+50)&&!(t.dir===-1&&t.x<-t.total-50));if(elapsed>=nextArrival){if(active.length<Math.min(5,tracks.length))addTrain();nextArrival=elapsed+2.7+Math.random()*4.9}updateHud()}background();drawInfrastructure(simTime);tracks.forEach(drawTrack);active.forEach(drawTrain);
  // Very restrained film grain, without scanlines or retro CRT treatment
- for(let i=0;i<110;i++){const x=(i*97.13+Math.floor(now/220)*13)%W,y=(i*53.71+Math.floor(now/260)*7)%H;ctx.fillStyle='rgba(204,214,207,.025)';ctx.fillRect(x,y,1,1)}
+ for(let i=0;i<110;i++){const x=(i*97.13+Math.floor(simTime/220)*13)%W,y=(i*53.71+Math.floor(simTime/260)*7)%H;ctx.fillStyle='rgba(204,214,207,.025)';ctx.fillRect(x,y,1,1)}
 }
 function setSpeed(v){meanSpeed=clamp(v,.35,2.5);$('speedValue').textContent=meanSpeed.toFixed(2)+'×'}
 $('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶  RESUME':'Ⅱ  PAUSE'});
