@@ -30,7 +30,7 @@ button:hover{border-color:rgba(229,190,130,.65);color:#f0dfc2}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-label="Hochauflösender animierter Bildschirmschoner mit 34 unterschiedlichen historischen und modernen Zügen"></canvas>
+<canvas id="scene" aria-label="Hochauflösender animierter Bildschirmschoner mit 35 unterschiedlichen historischen und modernen Zügen"></canvas>
 <div class="vignette"></div>
 <div class="hud"><div class="brand">RAILSCAPE <span style="color:#728087">/ THE LIVING RAILWAY</span></div><div class="subtitle">A MOVING COLLECTION OF RAILWAY ICONS</div></div>
 <div class="status"><strong id="traffic">LIVE RAILWAY</strong><span id="counter">0 TRAINS IN MOTION</span><br><span id="tracklabel">35 TRAINS · 9 TRACKS</span><br><span>MEAN SPEED <b id="speedValue">1.0×</b></span></div>
@@ -153,7 +153,7 @@ function drawTrain(t){
  const g=t.geometry,s=t.scale,base=0,h=g.h;ctx.save();ctx.translate(t.x,t.y);if(t.dir<0){ctx.translate(g.total,0);ctx.scale(-1,1)}
  const shadow=ctx.createRadialGradient(g.total*.5,1,2,g.total*.5,2,g.total*.58);shadow.addColorStop(0,'rgba(0,0,0,.68)');shadow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=shadow;ctx.fillRect(-12*s,-5*s,g.total+24*s,15*s);
  if(g.type==='emu'){drawPoweredEnd(0,base,g.endW,h,s,t.data,true);let x=g.endW+g.gap;for(let j=0;j<t.data.cars;j++){drawPassengerCar(x,base,g.carW,h*.88,s,t.data);x+=g.carW+g.gap}drawPoweredEnd(x,base,g.endW,h,s,t.data,false)}
- else if(g.type==='steam'){let x=0;for(let j=0;j<t.data.cars;j++){drawPassengerCar(x,base,g.carW,h*.86,s,{...t.data,detail:'orient',windows:6});x+=g.carW+g.gap}drawSteam(x,base,g.engineW,h*1.03,s,t.data)}
+ else if(g.type==='steam'){let x=0;for(let j=0;j<t.data.cars;j++){drawPassengerCar(x,base,g.carW,h*.86,s,{...t.data,detail:'orient',windows:6});x+=g.carW+g.gap}x+=g.gap;drawSteam(x,base,g.engineW,h*1.03,s,t.data)}
  else if(g.type==='croc'){let x=0;for(let j=0;j<t.data.cars;j++){drawFreight(x,base,g.carW,h*.82,s,t.data);x+=g.carW+g.gap}drawCroc(x,base,g.engineW,h,s,t.data)}
  else{let x=0;for(let j=0;j<t.data.cars;j++){drawPassengerCar(x,base,g.carW,h*.88,s,t.data);x+=g.carW+g.gap}drawPoweredEnd(x,base,g.engineW,h*1.02,s,t.data,false)}
  ctx.restore();
