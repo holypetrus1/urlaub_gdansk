@@ -3,169 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080f18">
-<title>RAILSCAPE — A Journey Through Time</title>
+<meta name="theme-color" content="#020407">
+<title>RAILSCAPE — The Living Railway</title>
 <style>
-:root{color-scheme:dark;--ink:#d8e0df;--muted:#82909a;--amber:#e5b878}
+:root{color-scheme:dark;--text:#e5e9e7;--muted:#84939a;--gold:#d8b982}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080f18}
-body{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:var(--ink);user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020407}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);user-select:none}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 42%,rgba(0,0,0,.24) 100%);z-index:2}
-.scanlines{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.13;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,.38) 4px)}
-.hud{position:fixed;z-index:4;left:clamp(22px,4vw,64px);top:clamp(22px,4vh,48px);pointer-events:none;text-shadow:0 2px 12px #000}
-.brand{font-size:clamp(11px,.9vw,14px);letter-spacing:.32em;color:#d9bd91}
-.subtitle{margin-top:8px;font-size:10px;letter-spacing:.18em;color:#82919a}
-.status{position:fixed;z-index:4;right:clamp(22px,4vw,64px);top:clamp(22px,4vh,48px);text-align:right;color:#7f929b;font-size:10px;letter-spacing:.14em;line-height:1.9;pointer-events:none}
-.status strong{display:block;color:#d5c09b;font-weight:500;font-size:11px;letter-spacing:.12em}
-.caption{position:fixed;z-index:4;left:50%;bottom:clamp(64px,9vh,100px);transform:translateX(-50%);text-align:center;pointer-events:none;width:min(90vw,680px);text-shadow:0 2px 14px #000}
-.train-name{font-size:clamp(13px,1.3vw,18px);letter-spacing:.16em;color:#ead8b9}
-.train-era{margin-top:8px;font-size:9px;letter-spacing:.24em;color:#82929a;text-transform:uppercase}
-.controls{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;opacity:.72;transition:opacity .3s}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 48%,rgba(0,0,0,.42) 100%);z-index:2}
+.hud{position:fixed;z-index:4;left:clamp(22px,4vw,64px);top:clamp(22px,4vh,48px);pointer-events:none;text-shadow:0 2px 18px #000}
+.brand{font-size:11px;font-weight:650;letter-spacing:.34em;color:#e3d1ad}
+.subtitle{margin-top:8px;font-size:9px;letter-spacing:.2em;color:#839198}
+.status{position:fixed;z-index:4;right:clamp(22px,4vw,64px);top:clamp(22px,4vh,48px);text-align:right;color:#819097;font-size:9px;letter-spacing:.13em;line-height:2;pointer-events:none;text-shadow:0 2px 12px #000}
+.status strong{display:block;color:#d9c49e;font-weight:600;font-size:10px;letter-spacing:.16em}
+.status b{color:#e5c58e;font-weight:600}
+.caption{position:fixed;z-index:4;left:50%;bottom:clamp(62px,8vh,92px);transform:translateX(-50%);text-align:center;pointer-events:none;width:min(90vw,760px);text-shadow:0 2px 18px #000}
+.train-name{font-size:clamp(12px,1.15vw,16px);font-weight:550;letter-spacing:.19em;color:#eadfc9}
+.train-era{margin-top:7px;font-size:9px;letter-spacing:.2em;color:#829198;text-transform:uppercase}
+.controls{position:fixed;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;opacity:.76;transition:opacity .25s}
 .controls:hover{opacity:1}
-button{font:inherit;color:#c9d2d1;background:rgba(16,27,36,.78);border:1px solid rgba(164,184,184,.24);padding:9px 13px;border-radius:2px;font-size:9px;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(8px)}
-button:hover{border-color:rgba(229,184,120,.7);color:#f0d7b0}
-.hint{position:fixed;right:22px;bottom:22px;z-index:4;font-size:9px;letter-spacing:.12em;color:#62727c}
-@media(max-width:700px){.status{font-size:8px}.hint{display:none}.controls{bottom:14px}.caption{bottom:72px}}
+button{font:inherit;color:#cbd4d2;background:rgba(9,15,20,.78);border:1px solid rgba(164,184,184,.22);padding:9px 13px;border-radius:3px;font-size:9px;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(10px)}
+button:hover{border-color:rgba(229,190,130,.65);color:#f0dfc2}
+.hint{position:fixed;right:22px;bottom:22px;z-index:4;font-size:8px;letter-spacing:.12em;color:#68777e}
+@media(max-width:700px){.status{font-size:8px}.hint{display:none}.controls{bottom:12px}.caption{bottom:70px}}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-label="Animierter Retro-Bildschirmschoner mit historischen und modernen Zügen"></canvas>
-<div class="vignette"></div><div class="scanlines"></div>
-<div class="hud"><div class="brand">RAILSCAPE <span style="color:#6e7c83">/ 001</span></div><div class="subtitle">A JOURNEY THROUGH TIME</div></div>
-<div class="status"><strong>CONTINUOUS MOTION</strong><span id="counter">LOCOMOTIVE 01 / 10</span><br><span id="tracklabel">TRACK 04</span><br><span>SPEED <b id="speedValue" style="color:#e5c58e;font-weight:500">1.0×</b></span></div>
-<div class="caption"><div class="train-name" id="trainName">INTERCITY EXPRESS</div><div class="train-era" id="trainEra">GERMANY · 1991</div></div>
+<canvas id="scene" aria-label="Hochauflösender animierter Bildschirmschoner mit 34 unterschiedlichen historischen und modernen Zügen"></canvas>
+<div class="vignette"></div>
+<div class="hud"><div class="brand">RAILSCAPE <span style="color:#728087">/ THE LIVING RAILWAY</span></div><div class="subtitle">A MOVING COLLECTION OF RAILWAY ICONS</div></div>
+<div class="status"><strong id="traffic">LIVE RAILWAY</strong><span id="counter">0 TRAINS IN MOTION</span><br><span id="tracklabel">34 VEHICLES · 9 TRACKS</span><br><span>MEAN SPEED <b id="speedValue">1.0×</b></span></div>
+<div class="caption"><div class="train-name" id="trainName">A WORLD OF RAILWAYS</div><div class="train-era" id="trainEra">34 ICONIC TRAINS · PAST AND PRESENT</div></div>
 <div class="controls"><button id="pauseBtn" type="button">Ⅱ &nbsp; PAUSE</button><button id="nextBtn" type="button">NEXT TRAIN ↗</button><button id="fullBtn" type="button">⛶ &nbsp; FULLSCREEN</button></div>
-<div class="hint">SPACE PAUSE&nbsp;&nbsp;·&nbsp;&nbsp; F FULLSCREEN&nbsp;&nbsp;·&nbsp;&nbsp; +/- SPEED</div>
+<div class="hint">SPACE PAUSE&nbsp;&nbsp;·&nbsp;&nbsp; F FULLSCREEN&nbsp;&nbsp;·&nbsp;&nbsp; +/- MEAN SPEED</div>
 <script>
-(()=>{
-'use strict';
+(()=>{'use strict';
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d',{alpha:false});
-const nameEl=document.getElementById('trainName'),eraEl=document.getElementById('trainEra'),counterEl=document.getElementById('counter'),trackEl=document.getElementById('tracklabel');
-const TAU=Math.PI*2;
-const trains=[
- {name:'INTERCITY EXPRESS',era:'GERMANY · 1991',body:'#e7e8e4',roof:'#f5f2e9',stripe:'#c92735',glass:'#203b50',nose:'point',cars:4,detail:'red'},
- {name:'SHINKANSEN 0 SERIES',era:'JAPAN · 1964',body:'#f0eee0',roof:'#f6f1dc',stripe:'#176c9c',glass:'#243c4c',nose:'bullet',cars:4,detail:'blue'},
- {name:'CROCODILE Ce 6/8 II',era:'SWITZERLAND · 1919',body:'#285c43',roof:'#315f49',stripe:'#182f27',glass:'#a6b8a2',nose:'box',cars:3,detail:'croc'},
- {name:'TEE RHEINGOLD',era:'EUROPE · 1957',body:'#d9d4c5',roof:'#d7d0bd',stripe:'#a62e2a',glass:'#243c4b',nose:'round',cars:4,detail:'tee'},
- {name:'BR 01 STEAM LOCOMOTIVE',era:'GERMANY · 1926',body:'#252d31',roof:'#30383b',stripe:'#9d2424',glass:'#111d22',nose:'steam',cars:3,detail:'steam'},
- {name:'TGV ATLANTIQUE',era:'FRANCE · 1989',body:'#e6e5de',roof:'#b8c2c2',stripe:'#315c91',glass:'#172d43',nose:'point',cars:4,detail:'tgv'},
- {name:'TALGO PENDULAR',era:'SPAIN · 1980',body:'#dedbd0',roof:'#d7d4ca',stripe:'#b13b32',glass:'#263c4b',nose:'round',cars:4,detail:'talgo'},
- {name:'TÅGAB Rc ELECTRIC',era:'SWEDEN · 1967',body:'#d9d9d1',roof:'#b8c0bd',stripe:'#b72d35',glass:'#253c4a',nose:'box',cars:4,detail:'electric'},
- {name:'EUROSTAR e300',era:'EUROPE · 1994',body:'#d5d9d7',roof:'#c8d0d0',stripe:'#d2a52d',glass:'#1c3548',nose:'point',cars:4,detail:'euro'},
- {name:'ICE 4',era:'GERMANY · 2017',body:'#e9e9e5',roof:'#dfe2df',stripe:'#b51f2b',glass:'#1b3548',nose:'bullet',cars:4,detail:'ice4'}
+const $=id=>document.getElementById(id),TAU=Math.PI*2;
+const fleet=[
+{name:'ICE 1',era:'GERMANY · 1991',kind:'emu',body:'#e9e9e5',roof:'#f5f3ed',stripe:'#c92335',glass:'#18384d',nose:'wedge',profile:1,windows:7,cars:4,detail:'ice'},
+{name:'SHINKANSEN 0 SERIES',era:'JAPAN · 1964',kind:'emu',body:'#f1eee0',roof:'#fff6dc',stripe:'#176c9c',glass:'#243c4c',nose:'bullet',profile:1.15,windows:8,cars:4,detail:'shinkansen'},
+{name:'CROCODILE Ce 6/8 II',era:'SWITZERLAND · 1919',kind:'electric',body:'#285b42',roof:'#3d7158',stripe:'#d1b77b',glass:'#b9c9b9',nose:'cab',profile:1.05,windows:3,cars:2,detail:'croc'},
+{name:'TEE RHEINGOLD',era:'EUROPE · 1957',kind:'loco',body:'#e3dfd1',roof:'#d5d0c1',stripe:'#a52b2a',glass:'#1c3547',nose:'cab',profile:1.08,windows:6,cars:4,detail:'tee'},
+{name:'BR 01 STEAM',era:'GERMANY · 1926',kind:'steam',body:'#20292d',roof:'#303a3e',stripe:'#a42b2b',glass:'#15232a',nose:'steam',profile:1.22,windows:0,cars:2,detail:'steam'},
+{name:'TGV ATLANTIQUE',era:'FRANCE · 1989',kind:'emu',body:'#e6e5df',roof:'#b8c2c2',stripe:'#315c91',glass:'#172d43',nose:'needle',profile:.92,windows:8,cars:5,detail:'tgv'},
+{name:'TALGO PENDULAR',era:'SPAIN · 1980',kind:'emu',body:'#e3e0d5',roof:'#d3d0c6',stripe:'#b13b32',glass:'#263c4b',nose:'rounded',profile:.78,windows:9,cars:5,detail:'talgo'},
+{name:'SWEDISH Rc ELECTRIC',era:'SWEDEN · 1967',kind:'loco',body:'#d8d9d3',roof:'#aeb9b6',stripe:'#b72d35',glass:'#253c4a',nose:'cab',profile:1.08,windows:4,cars:3,detail:'rc'},
+{name:'EUROSTAR e300',era:'EUROPE · 1994',kind:'emu',body:'#d8dcda',roof:'#c6cece',stripe:'#d1a42c',glass:'#1c3548',nose:'needle',profile:.92,windows:8,cars:5,detail:'eurostar'},
+{name:'ICE 4',era:'GERMANY · 2017',kind:'emu',body:'#ecece8',roof:'#dfe2df',stripe:'#b51f2b',glass:'#1b3548',nose:'bullet',profile:1,windows:9,cars:5,detail:'ice4'},
+{name:'BR 103',era:'GERMANY · 1970',kind:'loco',body:'#d8d2c4',roof:'#b7b4aa',stripe:'#b52a2e',glass:'#1c3445',nose:'slant',profile:.96,windows:2,cars:4,detail:'br103'},
+{name:'ORIENT EXPRESS',era:'EUROPE · 1883',kind:'loco',body:'#152d2a',roof:'#1c3833',stripe:'#c4a36a',glass:'#d2b778',nose:'cab',profile:1.13,windows:6,cars:4,detail:'orient'},
+{name:'PENDOLINO ETR 450',era:'ITALY · 1988',kind:'emu',body:'#e5e4dc',roof:'#c4c9c6',stripe:'#1f8b70',glass:'#193449',nose:'needle',profile:.9,windows:8,cars:4,detail:'pendolino'},
+{name:'RENFE AVE S-102',era:'SPAIN · 2005',kind:'emu',body:'#e9e8e2',roof:'#c5c9c7',stripe:'#8a2430',glass:'#1a3549',nose:'duck',profile:.9,windows:8,cars:5,detail:'ave'},
+{name:'DB BR 218',era:'GERMANY · 1971',kind:'loco',body:'#d8d4c6',roof:'#9b9b8e',stripe:'#a52d2c',glass:'#1d3443',nose:'cab',profile:1.12,windows:3,cars:3,detail:'218'},
+{name:'UNION PACIFIC FEF-3',era:'USA · 1944',kind:'steam',body:'#20272a',roof:'#282f31',stripe:'#c6a34f',glass:'#182a31',nose:'steam',profile:1.35,windows:0,cars:2,detail:'american'},
+{name:'PENNSYLVANIA GG1',era:'USA · 1935',kind:'electric',body:'#263a32',roof:'#33483d',stripe:'#c6a96c',glass:'#d2c7a6',nose:'artdeco',profile:1.18,windows:5,cars:3,detail:'gg1'},
+{name:'SHINKANSEN 500',era:'JAPAN · 1997',kind:'emu',body:'#f1eee7',roof:'#e8e7e1',stripe:'#283b8b',glass:'#1c3449',nose:'longbullet',profile:.84,windows:9,cars:5,detail:'500'},
+{name:'THALYS PBKA',era:'EUROPE · 1996',kind:'emu',body:'#d9d8d1',roof:'#aeb8b7',stripe:'#bd3038',glass:'#19354a',nose:'wedge',profile:.92,windows:8,cars:5,detail:'thalys'},
+{name:'BRITISH INTERCITY 125',era:'UK · 1976',kind:'emu',body:'#d8d8d2',roof:'#c4c5bf',stripe:'#a72b32',glass:'#1c3548',nose:'powercar',profile:1.02,windows:7,cars:4,detail:'hST'},
+{name:'CLASS 66',era:'UK · 1998',kind:'loco',body:'#253d4a',roof:'#3b4b50',stripe:'#d5b54e',glass:'#172c3a',nose:'cab',profile:1.22,windows:3,cars:3,detail:'class66'},
+{name:'SBB RE 460',era:'SWITZERLAND · 1992',kind:'loco',body:'#c9c9c2',roof:'#aeb7b4',stripe:'#c42d38',glass:'#19364a',nose:'slant',profile:1.03,windows:3,cars:4,detail:'sbb'},
+{name:'KTX-I',era:'SOUTH KOREA · 2004',kind:'emu',body:'#e6e5df',roof:'#c9cfcb',stripe:'#174a7a',glass:'#1a354b',nose:'needle',profile:.9,windows:8,cars:5,detail:'ktx'},
+{name:'VIA RAIL LRC',era:'CANADA · 1981',kind:'emu',body:'#d9d9d1',roof:'#aeb8b7',stripe:'#c42b37',glass:'#20384a',nose:'wedge',profile:1.02,windows:7,cars:4,detail:'lrc'},
+{name:'SNCF BB 9004',era:'FRANCE · 1954',kind:'electric',body:'#315b4c',roof:'#466a5d',stripe:'#d2b16e',glass:'#b9c7bc',nose:'cab',profile:1.1,windows:3,cars:3,detail:'bb9004'},
+{name:'ICE T',era:'GERMANY · 1999',kind:'emu',body:'#e9e9e4',roof:'#d5d8d3',stripe:'#bd2533',glass:'#19364a',nose:'tilt',profile:.92,windows:8,cars:4,detail:'icet'},
+{name:'ALFA PENDULAR',era:'PORTUGAL · 1999',kind:'emu',body:'#e4e3dc',roof:'#c7cdca',stripe:'#b6a14c',glass:'#1d3548',nose:'duck',profile:.9,windows:8,cars:4,detail:'alfa'},
+{name:'MALARD 4468',era:'UK · 1938',kind:'steam',body:'#263c35',roof:'#34463d',stripe:'#b7a16b',glass:'#182a2d',nose:'steam',profile:1.28,windows:0,cars:2,detail:'mallard'},
+{name:'SJ X2000',era:'SWEDEN · 1990',kind:'emu',body:'#e4e5e0',roof:'#c6ceca',stripe:'#1f4d75',glass:'#18374c',nose:'tilt',profile:.92,windows:8,cars:4,detail:'x2000'},
+{name:'SHINKANSEN E5 HAYABUSA',era:'JAPAN · 2011',kind:'emu',body:'#e5e8e0',roof:'#b7c8bd',stripe:'#16845c',glass:'#17384b',nose:'longbullet',profile:.8,windows:9,cars:5,detail:'e5'},
+{name:'TALGO AVRIL',era:'SPAIN · 2021',kind:'emu',body:'#e9e9e2',roof:'#d4d8d1',stripe:'#8a2930',glass:'#1c384c',nose:'needle',profile:.82,windows:9,cars:5,detail:'avril'},
+{name:'BR 01.10 STREAMLINED',era:'GERMANY · 1939',kind:'steam',body:'#252d30',roof:'#333a3c',stripe:'#9d292a',glass:'#17252a',nose:'streamsteam',profile:1.28,windows:0,cars:2,detail:'streamliner'},
+{name:'ELECTROLINER ETR 300',era:'ITALY · 1952',kind:'emu',body:'#d8d8d0',roof:'#d0cfc5',stripe:'#315a83',glass:'#1a364b',nose:'round',profile:1.08,windows:7,cars:4,detail:'settebello'},
+{name:'NIGHTJET VECTRON',era:'AUSTRIA · 2023',kind:'loco',body:'#192d3b',roof:'#283b47',stripe:'#c6a86e',glass:'#152a3a',nose:'cab',profile:1.06,windows:3,cars:4,detail:'nightjet'},
+{name:'MAGLEV L0 SERIES',era:'JAPAN · FUTURE',kind:'emu',body:'#e8e9e6',roof:'#cdd5d4',stripe:'#b52c39',glass:'#17374c',nose:'longbullet',profile:.76,windows:10,cars:5,detail:'maglev'}
 ];
-let W=0,H=0,DPR=1,tracks=[],activeTrains=[],nextAt=0,index=0,paused=false,last=0,elapsed=0,speedMultiplier=1;
-function resize(){
- W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2.5);
- canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
- canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);
- const n=W<650?7:9,top=H*.25,bottom=H*.78;
- tracks=Array.from({length:n},(_,i)=>top+(bottom-top)*(i/(n-1)));
-}
+let W=0,H=0,DPR=1,tracks=[],active=[],nextArrival=0,elapsed=0,last=0,paused=false,meanSpeed=1,sequence=0;
+function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,3);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);const n=W<650?7:9,top=H*.25,bottom=H*.78;tracks=Array.from({length:n},(_,i)=>top+(bottom-top)*i/(n-1));}
 addEventListener('resize',resize,{passive:true});resize();
-function rr(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}}
-function background(){
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#020304');g.addColorStop(.52,'#05080b');g.addColorStop(1,'#000000');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // Distant, quiet horizon glow
- const glow=ctx.createRadialGradient(W*.5,H*.56,0,W*.5,H*.56,Math.max(W,H)*.65);glow.addColorStop(0,'rgba(60,82,96,.07)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
- // Fine stars / distant signal lights
- for(let i=0;i<58;i++){let x=(i*173.7%W),y=(i*71.3%Math.max(1,H*.23));ctx.fillStyle=i%7===0?'rgba(224,190,135,.38)':'rgba(169,193,195,.2)';ctx.fillRect(x,y,1,1)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function background(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#010204');g.addColorStop(.55,'#05090d');g.addColorStop(1,'#010203');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const glow=ctx.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,Math.max(W,H)*.7);glow.addColorStop(0,'rgba(49,70,83,.09)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);for(let i=0;i<42;i++){const x=i*193.7%W,y=i*67.1%(H*.2);ctx.fillStyle=i%6===0?'rgba(224,190,135,.25)':'rgba(169,193,195,.12)';ctx.fillRect(x,y,1,1)}}
+function signalState(trackIndex,now){const period=12.5,phase=(now/1000+trackIndex*2.17)%period;return phase<7.3?'red':'green'}
+function signalX(trackIndex,dir){return dir===1?W*(.72+(trackIndex%3)*.035):W*(.28-(trackIndex%3)*.035)}
+function drawSignal(x,y,state){ctx.save();ctx.fillStyle='#18252b';ctx.fillRect(x-1.6,y-42,3.2,42);rounded(x-8,y-48,16,27,4,'#0d151a','#526168');ctx.fillStyle=state==='red'?'#ff4a42':'#263a32';ctx.shadowColor=state==='red'?'#ff332c':'#38d98b';ctx.shadowBlur=state==='red'?13:5;ctx.beginPath();ctx.arc(x,y-40,3.2,0,TAU);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle=state==='green'?'#48d98c':'#3a211f';ctx.beginPath();ctx.arc(x,y-29,3.2,0,TAU);ctx.fill();ctx.restore()}
+function drawInfrastructure(now){tracks.forEach((y,i)=>{const dir=i%2? -1:1;drawSignal(signalX(i,dir),y,signalState(i,now));});
+ // Two elevated steel spans. Their piers stop at the NEXT track bed, never continue through lower levels.
+ [1,5].forEach((idx,n)=>{if(idx>=tracks.length-1)return;const y=tracks[idx]-17,nextY=tracks[idx+1]-2,left=W*(n===0?.12:.56),right=W*(n===0?.48:.91),span=right-left,bays=Math.max(5,Math.floor(span/52));ctx.save();ctx.strokeStyle='rgba(102,126,137,.55)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(left,y-19);ctx.lineTo(right,y-19);ctx.moveTo(left,y+4);ctx.lineTo(right,y+4);for(let k=0;k<=bays;k++){const x=left+span*k/bays;ctx.moveTo(x,y-19);ctx.lineTo(x,y+4);if(k<bays){const nx=left+span*(k+1)/bays;ctx.moveTo(x,y-19);ctx.lineTo(nx,y+4);ctx.moveTo(x,y+4);ctx.lineTo(nx,y-19)}}ctx.stroke();ctx.fillStyle='rgba(90,109,119,.5)';ctx.fillRect(left,y+4,span,4);[left+span*.12,left+span*.88].forEach(x=>{ctx.fillStyle='#1b282f';ctx.fillRect(x-4,y+8,8,Math.max(0,nextY-(y+8)));ctx.fillStyle='rgba(146,162,165,.18)';ctx.fillRect(x-5,y+8,2,Math.max(0,nextY-(y+8))) });ctx.restore()});
+ // Catenary only above selected electrified tracks
+ [2,6].forEach(idx=>{if(idx>=tracks.length)return;const y=tracks[idx]-51;ctx.strokeStyle='rgba(116,139,145,.24)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();for(let x=65;x<W;x+=Math.max(150,W/7)){ctx.strokeStyle='rgba(124,145,151,.32)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-24);ctx.lineTo(x,y+6);ctx.moveTo(x-9,y-22);ctx.lineTo(x+10,y-22);ctx.stroke()}});
 }
-function drawInfrastructure(){
- [1,5].forEach((idx,n)=>{if(idx>=tracks.length)return;const y=tracks[idx]-17,left=W*(n===0?.12:.56),right=W*(n===0?.48:.91),span=right-left;ctx.save();ctx.strokeStyle='rgba(94,117,129,.58)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,y-19);ctx.lineTo(right,y-19);ctx.moveTo(left,y+4);ctx.lineTo(right,y+4);const bays=Math.max(5,Math.floor(span/48));for(let k=0;k<=bays;k++){const x=left+span*k/bays;ctx.moveTo(x,y-19);ctx.lineTo(x,y+4);if(k<bays){const nx=left+span*(k+1)/bays;ctx.moveTo(x,y-19);ctx.lineTo(nx,y+4);ctx.moveTo(x,y+4);ctx.lineTo(nx,y-19)}}ctx.stroke();ctx.fillStyle='rgba(85,104,115,.45)';ctx.fillRect(left,y+4,span,4);[left+span*.12,left+span*.88].forEach(x=>{ctx.fillStyle='#18232a';ctx.fillRect(x-4,y+7,8,H-y-7)});ctx.restore()});
- tracks.forEach((y,i)=>{const x=W*(.08+((i*17)%7)*.115),py=y-37;ctx.fillStyle='#27343a';ctx.fillRect(x-1.5,py+8,3,29);rr(ctx,x-6,py,12,22,3,'#111a20','#53636a');const green=i%3===0;ctx.fillStyle=green?'#52d18c':'#d94c43';ctx.shadowColor=green?'#43d88b':'#e34d43';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(x,py+7,2.6,0,TAU);ctx.fill();ctx.shadowBlur=0});
- const wy=tracks[Math.min(2,tracks.length-1)]-56;ctx.strokeStyle='rgba(112,132,139,.28)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,wy);ctx.lineTo(W,wy);ctx.stroke();for(let x=45;x<W;x+=Math.max(140,W/8)){ctx.strokeStyle='rgba(107,128,136,.34)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,wy-24);ctx.lineTo(x,wy+4);ctx.moveTo(x-9,wy-22);ctx.lineTo(x+10,wy-22);ctx.stroke()}
+function drawTrack(y,i){const d=H<600?12:17;ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,y+3,W,d*1.3);const step=clamp(W/38,24,39);for(let x=-step+(i%2)*4;x<W+step;x+=step){ctx.fillStyle='#26363c';ctx.fillRect(x,y+3,step*.56,d*.72);ctx.fillStyle='rgba(172,180,167,.16)';ctx.fillRect(x,y+3,step*.56,1)}ctx.fillStyle='#53656b';ctx.fillRect(0,y,W,3);ctx.fillStyle='#18282f';ctx.fillRect(0,y+3,W,2);ctx.fillStyle='#aab1a9';ctx.fillRect(0,y-1,W,2);ctx.fillStyle='rgba(231,231,214,.42)';ctx.fillRect(0,y-2,W,1);ctx.fillStyle='#26373e';ctx.fillRect(0,y+d*.72,W,2)}
+function drawWheel(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle='#080d11';ctx.fill();ctx.strokeStyle='#8c9894';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.32,0,TAU);ctx.fillStyle='#b8c0b9';ctx.fill()}
+function drawPantograph(x,y,s){ctx.strokeStyle='#b4c0bb';ctx.lineWidth=1.35*s;ctx.beginPath();ctx.moveTo(x-8*s,y);ctx.lineTo(x-3*s,y-9*s);ctx.lineTo(x+4*s,y-9*s);ctx.lineTo(x+9*s,y);ctx.moveTo(x-6*s,y-5*s);ctx.lineTo(x+6*s,y-5*s);ctx.stroke()}
+function noseShape(x,y,h,w,type,fill){ctx.beginPath();ctx.moveTo(x,y);switch(type){case'needle':ctx.bezierCurveTo(x+w*.16,y-h*.06,x+w*.44,y-h*.12,x+w*.82,y-h*.53);ctx.quadraticCurveTo(x+w*.98,y-h*.78,x+w,y-h*.9);ctx.lineTo(x+w,y);break;case'longbullet':ctx.bezierCurveTo(x+w*.24,y-h*.12,x+w*.85,y-h*.18,x+w,y-h*.76);ctx.quadraticCurveTo(x+w*1.04,y-h*.25,x+w*.92,y);break;case'bullet':ctx.quadraticCurveTo(x+w*.45,y-h*1.08,x+w,y-h*.76);ctx.quadraticCurveTo(x+w*1.03,y-h*.2,x+w*.9,y);break;case'duck':ctx.bezierCurveTo(x+w*.25,y-h*.04,x+w*.78,y-h*.25,x+w,y-h*.78);ctx.lineTo(x+w*.9,y);break;case'wedge':ctx.quadraticCurveTo(x+w*.45,y-h*1.08,x+w,y-h*.68);ctx.lineTo(x+w*.92,y);break;case'slant':ctx.lineTo(x+w*.8,y-h);ctx.lineTo(x+w,y-h);ctx.lineTo(x+w,y);break;case'tilt':ctx.quadraticCurveTo(x+w*.6,y-h*1.12,x+w,y-h*.72);ctx.lineTo(x+w*.92,y);break;case'rounded':ctx.quadraticCurveTo(x+w*.9,y-h*1.12,x+w,y-h*.58);ctx.quadraticCurveTo(x+w*1.03,y-h*.12,x+w*.8,y);break;case'artdeco':ctx.lineTo(x+w*.15,y-h);ctx.lineTo(x+w*.75,y-h);ctx.quadraticCurveTo(x+w,y-h*.65,x+w,y);break;default:ctx.lineTo(x+w,y-h);ctx.lineTo(x+w,y)}ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function drawPoweredEnd(x,y,w,h,s,data,reverse=false){const fill=data.body,glass=data.glass;const grad=ctx.createLinearGradient(0,y-h,0,y);grad.addColorStop(0,data.roof);grad.addColorStop(.16,fill);grad.addColorStop(.72,fill);grad.addColorStop(.78,data.stripe);grad.addColorStop(.91,data.stripe);grad.addColorStop(1,'#19252b');rounded(x,y-h,w,h,4*s,grad);ctx.fillStyle='rgba(255,255,255,.28)';ctx.fillRect(x+5*s,y-h+2*s,w-10*s,1*s);
+ const cabW=Math.min(27*s,w*.29);rounded(x+w-cabW-3*s,y-h+5*s,cabW,h*.43,3*s,glass,'rgba(207,224,220,.45)');ctx.fillStyle='rgba(226,237,230,.16)';ctx.fillRect(x+w-cabW+1*s,y-h+7*s,3*s,h*.32);
+ const paneCount=Math.max(2,Math.min(5,Math.round(data.windows/2)));for(let p=0;p<paneCount;p++){const px=x+7*s+p*((w-cabW-13*s)/paneCount);if(px+7*s>x+w-cabW-3*s)continue;rounded(px,y-h+7*s,Math.max(4*s,(w-cabW-18*s)/paneCount-2*s),h*.35,2*s,glass)}
+ ctx.fillStyle=data.stripe;ctx.fillRect(x+3*s,y-h*.27,w-6*s,3*s);ctx.fillStyle='#11191e';ctx.fillRect(x+5*s,y-4*s,w-10*s,4*s);
+ const wheelY=y-1*s;drawWheel(x+w*.22,wheelY,4.2*s);drawWheel(x+w*.76,wheelY,4.2*s);
+ if(data.kind!=='diesel'&&data.kind!=='steam')drawPantograph(x+w*.52,y-h-1*s,s);
+ const lampX=reverse?x+3*s:x+w-7*s;ctx.fillStyle='#fff0ce';ctx.shadowColor='#ffe4b2';ctx.shadowBlur=8*s;ctx.fillRect(lampX,y-h*.37,3*s,2.4*s);ctx.fillRect(lampX,y-h*.2,3*s,2.4*s);ctx.shadowBlur=0;
 }
-function drawTrack(y,i){
- const depth=H<600?12:17;
- ctx.fillStyle='rgba(0,0,0,.19)';ctx.fillRect(0,y+depth*.45,W,depth*1.35);
- // sleepers
- const step=Math.max(24,Math.min(38,W/38));
- for(let x=-step+(i%2)*4;x<W+step;x+=step){
-  ctx.fillStyle='#25343a';ctx.fillRect(x,y+3,step*.56,depth*.72);
-  ctx.fillStyle='rgba(151,161,151,.15)';ctx.fillRect(x,y+3,step*.56,1);
+function drawPassengerCar(x,y,w,h,s,data,i){const grad=ctx.createLinearGradient(0,y-h,0,y);grad.addColorStop(0,data.roof);grad.addColorStop(.17,data.body);grad.addColorStop(.72,data.body);grad.addColorStop(.78,data.stripe);grad.addColorStop(.92,data.stripe);grad.addColorStop(1,'#172329');rounded(x,y-h,w,h,3.4*s,grad);ctx.fillStyle='rgba(255,255,255,.27)';ctx.fillRect(x+4*s,y-h+2*s,w-8*s,1*s);
+ const count=data.detail==='talgo'?9:data.windows;const usable=w-14*s,paneW=Math.max(3.4*s,Math.min(10*s,usable/count-2*s));for(let k=0;k<count;k++){const px=x+7*s+k*usable/count;const ph=data.detail==='orient'?h*.42:h*.35;rounded(px,y-h+6*s,paneW,ph,data.detail==='orient'?2*s:1.8*s,data.glass,'rgba(174,199,199,.18)');if(k%3===0){ctx.fillStyle='rgba(210,226,220,.14)';ctx.fillRect(px+1*s,y-h+7*s,1*s,ph*.7)}}
+ if(data.detail==='tee'||data.detail==='orient'){ctx.fillStyle='#c9a96f';ctx.fillRect(x+4*s,y-h*.28,w-8*s,1.8*s)}
+ if(data.detail==='talgo'){ctx.fillStyle='rgba(240,239,222,.35)';ctx.fillRect(x+4*s,y-h*.48,w-8*s,1*s)}
+ if(data.detail==='nightjet'){ctx.fillStyle='#d5b46e';ctx.fillRect(x+5*s,y-h*.24,w-10*s,2*s)}
+ ctx.fillStyle='#11191e';ctx.fillRect(x+4*s,y-4*s,w-8*s,4*s);drawWheel(x+w*.24,y-1*s,3.8*s);drawWheel(x+w*.76,y-1*s,3.8*s);
+ if(data.detail==='orient'){ctx.fillStyle='#bda36d';ctx.fillRect(x+2*s,y-h+3*s,2*s,h-6*s);ctx.fillRect(x+w-4*s,y-h+3*s,2*s,h-6*s)}
+}
+function drawSteam(x,y,w,h,s,data){const dark=data.body;rounded(x+8*s,y-h,w*.7,h,4*s,dark);ctx.fillStyle=data.stripe;ctx.fillRect(x+10*s,y-h*.26,w*.67,2*s);ctx.fillStyle='#b6b9b1';ctx.fillRect(x+15*s,y-h-4*s,w*.55,3*s);ctx.fillStyle='#20282c';ctx.fillRect(x+w*.16,y-h-14*s,7*s,15*s);ctx.fillStyle='#b4b9b2';ctx.fillRect(x+w*.14,y-h-15*s,11*s,2*s);ctx.fillStyle='#8c9996';ctx.fillRect(x+w*.08,y-h*.48,5*s,h*.24);for(let i=0;i<5;i++){drawWheel(x+(12+i*11)*s,y-1*s,5.1*s)}ctx.strokeStyle='#9da7a0';ctx.lineWidth=1.4*s;ctx.beginPath();ctx.moveTo(x+5*s,y-2*s);ctx.lineTo(x+w*.88,y-2*s);ctx.stroke();ctx.fillStyle='#aeb8b3';ctx.fillRect(x+w*.78,y-h*.58,8*s,4*s);
+ // Tender and coaches are distinct from the locomotive
+ rounded(x+w*.75,y-h*.82,w*.32,h*.82,3*s,'#202a2d');ctx.fillStyle=data.stripe;ctx.fillRect(x+w*.77,y-h*.27,w*.28,2*s);drawWheel(x+w*.82,y-1*s,4.5*s);drawWheel(x+w*.98,y-1*s,4.5*s);
+}
+function drawCroc(x,y,w,h,s,data){for(let part=0;part<2;part++){const px=x+part*w*.39;rounded(px,y-h,w*.36,h,3*s,data.body,'#8ba08f');ctx.fillStyle=data.stripe;ctx.fillRect(px+2*s,y-h*.22,w*.32,2*s);rounded(px+5*s,y-h+5*s,w*.22,h*.37,2*s,data.glass);for(let k=0;k<2;k++)drawWheel(px+(k? w*.27:w*.08),y-1*s,5*s);ctx.fillStyle='#d0b77e';ctx.fillRect(px+w*.13,y-h-3*s,w*.12,2*s)}ctx.strokeStyle='#d8d0b5';ctx.lineWidth=1.4*s;ctx.beginPath();ctx.moveTo(x+w*.32,y-h-2*s);ctx.lineTo(x+w*.5,y-h-16*s);ctx.lineTo(x+w*.68,y-h-2*s);ctx.stroke()}
+function drawTrain(t){const s=t.scale,y=t.y,h=clamp(27*s*t.data.profile,20,43),carW=clamp(80*s,68,108),gap=3*s,n=t.data.cars,total=carW*n+gap*(n-1)+carW*.82;ctx.save();ctx.translate(t.x,y);if(t.dir<0){ctx.translate(total,0);ctx.scale(-1,1)}
+ const sh=ctx.createRadialGradient(total*.5,0,2,total*.5,1,total*.58);sh.addColorStop(0,'rgba(0,0,0,.75)');sh.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sh;ctx.fillRect(-10*s,-5*s,total+20*s,16*s);
+ if(t.data.kind==='steam'){drawSteam(0,y,h? h:28, h,s,t.data);for(let j=0;j<n;j++){const x=carW*.82+j*(carW+gap);drawPassengerCar(x,y,carW,h*.92,s,{...t.data,body:'#263d36',roof:'#304b42',stripe:'#9e292b',glass:'#c4b58f',windows:5,detail:'orient'},j)}}
+ else if(t.data.detail==='croc'){drawCroc(0,y,total*.9,h,s,t.data)}
+ else if(t.data.kind==='loco'||t.data.kind==='electric'){
+  drawPoweredEnd(0,y,carW*.9,h,s,t.data);for(let j=0;j<n;j++)drawPassengerCar(carW*.9+j*(carW+gap),y,carW,h*.9,s,t.data,j);drawPoweredEnd(carW*.9+n*(carW+gap),y,carW*.9,h,s,t.data,true);
+ }else{
+  // Multiple-unit trainsets: powered driving cabs at BOTH ends, not a trailing plain coach.
+  drawPoweredEnd(0,y,carW*.88,h,s,t.data);for(let j=0;j<n;j++)drawPassengerCar(carW*.88+j*(carW+gap),y,carW,h*.92,s,t.data,j);drawPoweredEnd(carW*.88+n*(carW+gap),y,carW*.88,h,s,t.data,true);
  }
- // rail beds and steel profile
- ctx.fillStyle='#53646a';ctx.fillRect(0,y,W,3);
- ctx.fillStyle='#1b2b32';ctx.fillRect(0,y+3,W,2);
- ctx.fillStyle='#a1a8a0';ctx.fillRect(0,y-1,W,2);
- ctx.fillStyle='rgba(224,225,206,.38)';ctx.fillRect(0,y-2,W,1);
- ctx.fillStyle='#26363d';ctx.fillRect(0,y+depth*.72,W,2);
+ // Character details by class, kept crisp and restrained
+ if(t.data.detail==='br103'){ctx.fillStyle='#d6d1c3';ctx.fillRect(carW*.18,-h*.78,carW*.55,1.5*s)}
+ if(t.data.detail==='hST'){ctx.fillStyle='#d4d5cf';ctx.fillRect(0,-h*.18,total,2*s)}
+ if(t.data.detail==='gg1'){ctx.strokeStyle='#c8b37d';ctx.lineWidth=1.2*s;for(let q=0;q<4;q++){ctx.beginPath();ctx.moveTo(carW*.12+q*carW*.17,-h);ctx.lineTo(carW*.24+q*carW*.17,0);ctx.stroke()}}
+ if(t.data.detail==='maglev'){ctx.fillStyle='rgba(124,191,202,.65)';ctx.fillRect(0,-2*s,total,1.2*s)}
+ ctx.restore()}
+function addTrain(force=false){const occupied=new Set(active.map(t=>t.track));const free=tracks.map((_,i)=>i).filter(i=>!occupied.has(i));if(!free.length)return false;const track=free[Math.floor(Math.random()*free.length)],data=fleet[sequence%fleet.length],dir=Math.random()<.5?1:-1,s=clamp(W/1300,.75,1.28),carW=clamp(80*s,68,108),total=carW*data.cars+3*s*(data.cars-1)+carW*1.65;const t={data,track,dir,y:tracks[track],x:dir===1?-total-25:W+25,total,scale:s,base:clamp(W*.036,31,57),variation:.68+Math.random()*.64,signalPassed:false,stopped:false};active.push(t);sequence=(sequence+1)%fleet.length;$('trainName').textContent=data.name;$('trainEra').textContent=data.era;$('tracklabel').textContent=fleet.length+' VEHICLES · '+tracks.length+' TRACKS';return true}
+function updateTrain(t,dt,now){const sx=signalX(t.track,t.dir),state=signalState(t.track,now),front=t.dir===1?t.x+t.total:t.x,dist=(sx-front)*t.dir,gap=13*t.scale;let target=t.dir===1?sx-gap-t.total:sx+gap;if(!t.signalPassed&&dist>0&&state==='red'){const d=Math.abs(target-t.x);const move=t.base*meanSpeed*t.variation*dt;if(d<=move+1.5){t.x=target;t.stopped=true}else t.x+=t.dir*move;return}if(!t.signalPassed&&dist<=0)t.signalPassed=true;if(t.stopped&&state==='red'){return}if(state==='green')t.stopped=false;t.x+=t.dir*t.base*meanSpeed*t.variation*dt;if(t.signalPassed&&((t.dir===1&&t.x>sx+80)||(t.dir===-1&&t.x<sx-80)))t.signalPassed=false}
+function updateHud(){ $('counter').textContent=active.length+' TRAIN'+(active.length===1?'':'S')+' IN MOTION';$('speedValue').textContent=meanSpeed.toFixed(2)+'×';}
+function render(now){requestAnimationFrame(render);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!paused){elapsed+=dt;for(const t of active)updateTrain(t,dt,now);active=active.filter(t=>!(t.dir===1&&t.x>W+t.total+50)&&!(t.dir===-1&&t.x<-t.total-50));if(elapsed>=nextArrival){if(active.length<Math.min(5,tracks.length))addTrain();nextArrival=elapsed+2.7+Math.random()*4.9}updateHud()}background();drawInfrastructure(now);tracks.forEach(drawTrack);active.forEach(drawTrain);
+ // Very restrained film grain, without scanlines or retro CRT treatment
+ for(let i=0;i<110;i++){const x=(i*97.13+Math.floor(now/220)*13)%W,y=(i*53.71+Math.floor(now/260)*7)%H;ctx.fillStyle='rgba(204,214,207,.025)';ctx.fillRect(x,y,1,1)}
 }
-function roundedBody(x,y,w,h,r,color){rr(ctx,x,y,w,h,r,color)}
-function drawWindow(x,y,w,h,r=3){rr(ctx,x,y,w,h,r,'#203c4d','rgba(176,199,196,.35)');ctx.fillStyle='rgba(204,222,215,.12)';ctx.fillRect(x+2,y+2,Math.max(1,w*.22),1)}
-function drawTrain(t){
- const s=t.scale,base=t.y,carH=30*s,carW=102*s,gap=5*s,total=carW*t.data.cars+gap*(t.data.cars-1)+48*s;
- ctx.save();ctx.translate(t.x,base);if(t.dir<0){ctx.translate(total,0);ctx.scale(-1,1)}
- const shadow=ctx.createRadialGradient(total*.5,2*s,2*s,total*.5,3*s,total*.62);shadow.addColorStop(0,'rgba(0,0,0,.7)');shadow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=shadow;ctx.fillRect(-10*s,-3*s,total+30*s,18*s);
- ctx.fillStyle='#11191e';ctx.fillRect(7*s,-4*s,total-5*s,5*s);
- const paint=ctx.createLinearGradient(0,-carH-6*s,0,2*s);paint.addColorStop(0,t.data.roof);paint.addColorStop(.18,t.data.body);paint.addColorStop(.68,t.data.body);paint.addColorStop(.75,t.data.stripe);paint.addColorStop(.86,t.data.stripe);paint.addColorStop(1,'#202a30');
- for(let j=0;j<t.data.cars;j++){
-  const bx=8*s+j*(carW+gap);rr(ctx,bx,-carH,carW,carH,5*s,paint);
-  rr(ctx,bx+5*s,-carH-5*s,carW-10*s,8*s,4*s,t.data.roof);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(bx+9*s,-carH-4*s,carW-18*s,1*s);
-  rr(ctx,bx+8*s,-carH+6*s,carW-16*s,11*s,3*s,'#142b3b','rgba(190,213,218,.4)');
-  const panes=t.data.detail==='talgo'?7:6;for(let k=0;k<panes;k++){const px=bx+11*s+k*((carW-23*s)/panes);ctx.fillStyle='rgba(113,169,187,.18)';ctx.fillRect(px,-carH+7*s,(carW-28*s)/panes,1.5*s);if(k){ctx.fillStyle='rgba(5,14,22,.8)';ctx.fillRect(px-1.3*s,-carH+7*s,1.4*s,9*s)}}
-  for(let d=0;d<2;d++){const dx=bx+(d?carW-15*s:5*s);ctx.fillStyle='rgba(13,25,32,.5)';ctx.fillRect(dx,-carH+5*s,9*s,17*s);ctx.fillStyle='rgba(220,230,224,.3)';ctx.fillRect(dx+7*s,-carH+8*s,1*s,10*s)}
-  ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(bx+7*s,-carH+2*s,carW-14*s,1*s);
-  if(t.data.detail==='tee'){ctx.fillStyle='#d5b77e';ctx.fillRect(bx+5*s,-carH+carH*.48,carW-10*s,2*s)}
-  for(let a=0;a<2;a++){const wx=bx+(a?carW-25*s:13*s);rr(ctx,wx,-4*s,19*s,5*s,1.5*s,'#20292e');for(let q=0;q<2;q++){ctx.beginPath();ctx.arc(wx+(q?14:4)*s,1*s,4.2*s,0,TAU);ctx.fillStyle='#080d11';ctx.fill();ctx.strokeStyle='#879392';ctx.lineWidth=s;ctx.stroke();ctx.beginPath();ctx.arc(wx+(q?14:4)*s,1*s,1.4*s,0,TAU);ctx.fillStyle='#b4c0bb';ctx.fill()}}
- }
- const noseX=8*s+t.data.cars*(carW+gap)-gap,noseGrad=ctx.createLinearGradient(noseX,-carH,noseX+55*s,0);noseGrad.addColorStop(0,t.data.roof);noseGrad.addColorStop(.4,t.data.body);noseGrad.addColorStop(.8,t.data.body);noseGrad.addColorStop(1,t.data.stripe);
- ctx.beginPath();ctx.moveTo(noseX-7*s,-carH+2*s);
- if(t.data.nose==='point'){ctx.bezierCurveTo(noseX+20*s,-carH-2*s,noseX+34*s,-carH+3*s,noseX+50*s,-carH*.43);ctx.lineTo(noseX+50*s,-3*s);ctx.quadraticCurveTo(noseX+27*s,1*s,noseX+7*s,-1*s)}
- else if(t.data.nose==='bullet'){ctx.bezierCurveTo(noseX+20*s,-carH-4*s,noseX+50*s,-carH+2*s,noseX+50*s,-carH*.48);ctx.quadraticCurveTo(noseX+55*s,-carH*.16,noseX+48*s,-2*s);ctx.lineTo(noseX-7*s,-2*s)}
- else if(t.data.nose==='round'){ctx.quadraticCurveTo(noseX+47*s,-carH-3*s,noseX+48*s,-carH*.52);ctx.quadraticCurveTo(noseX+53*s,-carH*.1,noseX+44*s,-2*s);ctx.lineTo(noseX-7*s,-2*s)}
- else{ctx.lineTo(noseX+48*s,-carH+2*s);ctx.lineTo(noseX+48*s,-2*s);ctx.lineTo(noseX-7*s,-2*s)}ctx.closePath();ctx.fillStyle=noseGrad;ctx.fill();
- ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=s;ctx.beginPath();ctx.moveTo(noseX-2*s,-carH+2*s);ctx.quadraticCurveTo(noseX+35*s,-carH+1*s,noseX+47*s,-carH*.46);ctx.stroke();
- if(t.data.detail==='croc'){ctx.fillStyle='#d0b77e';ctx.fillRect(noseX-75*s,-carH-8*s,105*s,2*s);ctx.strokeStyle='#d8d0b5';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.moveTo(noseX-60*s,-carH-7*s);ctx.lineTo(noseX-38*s,-carH-22*s);ctx.lineTo(noseX-14*s,-carH-7*s);ctx.stroke()}
- if(t.data.detail==='steam'){ctx.fillStyle='#222a2e';ctx.fillRect(noseX-57*s,-carH-14*s,7*s,15*s);ctx.fillRect(noseX-60*s,-carH-15*s,13*s,3*s);ctx.fillStyle='#aab2ae';ctx.fillRect(noseX-44*s,-carH-8*s,48*s,3*s);ctx.strokeStyle='#aeb5b0';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.moveTo(noseX-70*s,-2*s);ctx.lineTo(noseX-18*s,-2*s);ctx.stroke();for(let q=0;q<4;q++){ctx.beginPath();ctx.arc(noseX-(68-q*14)*s,0,7*s,0,TAU);ctx.fillStyle='#11191e';ctx.fill();ctx.strokeStyle='#a0a9a4';ctx.stroke()}}
- else{rr(ctx,noseX+13*s,-carH+5*s,25*s,11*s,4*s,'#142a3a','rgba(214,231,231,.55)');ctx.fillStyle='rgba(188,220,225,.2)';ctx.fillRect(noseX+16*s,-carH+7*s,18*s,1*s);ctx.fillStyle='#fff0cf';ctx.shadowColor='#f5d69c';ctx.shadowBlur=9*s;ctx.fillRect(noseX+42*s,-carH*.33,5*s,2.4*s);ctx.fillRect(noseX+42*s,-carH*.18,5*s,2.4*s);ctx.shadowBlur=0}
- if(t.data.detail!=='steam'){ctx.strokeStyle='#53646a';ctx.lineWidth=1.8*s;ctx.beginPath();ctx.moveTo(noseX-45*s,-carH-4*s);ctx.lineTo(noseX-35*s,-carH-18*s);ctx.lineTo(noseX-23*s,-carH-4*s);ctx.stroke();ctx.fillStyle='#c2c9c1';ctx.fillRect(noseX-39*s,-carH-19*s,17*s,1.5*s)}
- ctx.fillStyle='#182329';ctx.fillRect(noseX+34*s,-5*s,17*s,4*s);ctx.fillStyle='#9ca8a5';ctx.fillRect(noseX+46*s,-3*s,8*s,2*s);ctx.restore();
-}
-function startTrain(force=false){
- // A track may host at most one train. Other tracks keep moving independently.
- const occupied=new Set(activeTrains.map(t=>t.trackIndex));
- const free=tracks.map((_,i)=>i).filter(i=>!occupied.has(i));
- if(!free.length)return false;
- const trackIndex=free[Math.floor(Math.random()*free.length)];
- const data=trains[index%trains.length],dir=Math.random()<.5?1:-1;
- const scale=Math.max(.78,Math.min(1.35,W/1250)),carW=94*scale,total=(carW*data.cars+5*scale*(data.cars-1)+58*scale);
- const train={data,dir,y:tracks[trackIndex],x:dir===1?-total-20:W+20,scale,total,trackIndex,speed:Math.max(28,Math.min(52,W*.035))};
- activeTrains.push(train);
- nameEl.textContent=data.name;eraEl.textContent=data.era;
- counterEl.textContent=activeTrains.length+' TRAIN'+(activeTrains.length===1?'':'S')+' ACTIVE';
- trackEl.textContent='TRACK '+String(trackIndex+1).padStart(2,'0');
- index=(index+1)%trains.length;
- return true;
-}
-function render(now){
- requestAnimationFrame(render);
- const dt=Math.min(.05,(now-last)/1000||0);last=now;
- if(!paused){
-  elapsed+=dt;
-  for(const train of activeTrains)train.x+=train.dir*train.speed*speedMultiplier*dt;
-  activeTrains=activeTrains.filter(train=>!((train.dir===1&&train.x>W+train.total+40)||(train.dir===-1&&train.x<-train.total-40)));
-  // Irregular arrivals leave some tracks empty; traffic never queues on an occupied track.
-  if(elapsed>=nextAt){
-   if(activeTrains.length<Math.min(5,tracks.length))startTrain();
-   nextAt=elapsed+3.2+Math.random()*4.8;
-  }
-  counterEl.textContent=activeTrains.length+' TRAIN'+(activeTrains.length===1?'':'S')+' ACTIVE';
- }
- background();drawInfrastructure();tracks.forEach((y,i)=>drawTrack(y,i));
- // Independent trains, each on its own track
- for(const train of activeTrains)drawTrain(train);
- // Subtle phosphor grain, deterministic and light
- for(let i=0;i<150;i++){const x=(i*97.13+Math.floor(now/180)*13)%W,y=(i*53.71+Math.floor(now/240)*7)%H;ctx.fillStyle=i%3===0?'rgba(214,199,161,.035)':'rgba(185,210,210,.025)';ctx.fillRect(x,y,1,1)}
-}
-document.getElementById('pauseBtn').addEventListener('click',()=>{paused=!paused;document.getElementById('pauseBtn').textContent=paused?'▶  RESUME':'Ⅱ  PAUSE'});
-document.getElementById('nextBtn').addEventListener('click',()=>{startTrain(true);if(paused){paused=false;document.getElementById('pauseBtn').textContent='Ⅱ  PAUSE'}});
+function setSpeed(v){meanSpeed=clamp(v,.35,2.5);$('speedValue').textContent=meanSpeed.toFixed(2)+'×'}
+$('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶  RESUME':'Ⅱ  PAUSE'});
+$('nextBtn').addEventListener('click',()=>{addTrain(true);if(paused){paused=false;$('pauseBtn').textContent='Ⅱ  PAUSE'}});
 async function fullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
-document.getElementById('fullBtn').addEventListener('click',fullscreen);
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('pauseBtn').click()}if(e.key.toLowerCase()==='f')fullscreen();if(e.key==='ArrowRight')document.getElementById('nextBtn').click();if(e.key==='+'||e.key==='='||e.key==='ArrowUp'){speedMultiplier=Math.min(3,speedMultiplier+.25);document.getElementById('speedValue').textContent=speedMultiplier.toFixed(1)+'×'}if(e.key==='-'||e.key==='_'||e.key==='ArrowDown'){speedMultiplier=Math.max(.25,speedMultiplier-.25);document.getElementById('speedValue').textContent=speedMultiplier.toFixed(1)+'×'}});
-startTrain();nextAt=2.2;requestAnimationFrame(render);
+$('fullBtn').addEventListener('click',fullscreen);
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('pauseBtn').click()}if(e.key.toLowerCase()==='f')fullscreen();if(e.key==='ArrowRight')$('nextBtn').click();if(e.key==='+'||e.key==='='||e.key==='ArrowUp')setSpeed(meanSpeed+.1);if(e.key==='-'||e.key==='_'||e.key==='ArrowDown')setSpeed(meanSpeed-.1)});
+for(let i=0;i<Math.min(3,tracks.length);i++)addTrain();nextArrival=2.6;updateHud();requestAnimationFrame(render);
 })();
 </script>
 </body></html>
