@@ -169,7 +169,7 @@ function updateTrain(t,dt,now){
  if(!t.signalPassed&&dist<=0)t.signalPassed=true;
  if(!t.signalPassed&&state==='red'){
   const remaining=dist-clearance;if(remaining<=0){t.x=stopX;t.currentSpeed=0;t.stopped=true;return}
-  const brake=62*t.scale,stoppingDistance=t.currentSpeed*t.currentSpeed/(2*brake)+18*t.scale;
+  const brake=62*t.scale,stoppingDistance=t.currentSpeed*t.currentSpeed/(2*brake)+t.currentSpeed*dt+1*t.scale;
   if(remaining<=stoppingDistance+10){t.currentSpeed=Math.max(0,t.currentSpeed-brake*dt);const advance=Math.min(remaining,t.currentSpeed*dt);t.x+=t.dir*advance;if(remaining-advance<=.8||t.currentSpeed<.2){t.x=stopX;t.currentSpeed=0;t.stopped=true}return}
  }
  const accel=38*t.scale;if(t.currentSpeed<desired)t.currentSpeed=Math.min(desired,t.currentSpeed+accel*dt);else if(t.currentSpeed>desired)t.currentSpeed=Math.max(desired,t.currentSpeed-accel*dt);
