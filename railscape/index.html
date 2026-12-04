@@ -23,10 +23,14 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .train-era{margin-top:7px;font-size:9px;letter-spacing:.2em;color:#829198;text-transform:uppercase}
 .controls{position:fixed;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;opacity:.76;transition:opacity .25s}
 .controls:hover{opacity:1}
+.speed-control{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(164,184,184,.22);border-radius:3px;background:rgba(9,15,20,.84);backdrop-filter:blur(10px);color:#cbd4d2}
+.speed-control span{font-size:8px;letter-spacing:.13em;color:#9aa8a9;white-space:nowrap}
+.speed-control input{width:clamp(74px,8vw,112px);margin:0;accent-color:#d8b982;cursor:pointer}
+.speed-control output{min-width:42px;text-align:right;font-size:9px;color:#e5c58e;font-variant-numeric:tabular-nums}
 button{font:inherit;color:#cbd4d2;background:rgba(9,15,20,.78);border:1px solid rgba(164,184,184,.22);padding:9px 13px;border-radius:3px;font-size:9px;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(10px)}
 button:hover{border-color:rgba(229,190,130,.65);color:#f0dfc2}
 .hint{position:fixed;right:22px;bottom:22px;z-index:4;font-size:8px;letter-spacing:.12em;color:#68777e}
-@media(max-width:700px){.status{font-size:8px}.hint{display:none}.controls{bottom:12px}.caption{bottom:70px}}
+@media(max-width:700px){.status{font-size:8px}.hint{display:none}.controls{bottom:12px;gap:5px}.controls button{padding:7px 8px;font-size:8px}.speed-control{gap:5px;padding:6px}.speed-control span{display:none}.speed-control input{width:66px}.speed-control output{min-width:37px;font-size:8px}.caption{bottom:70px}}
 </style>
 </head>
 <body>
@@ -35,7 +39,7 @@ button:hover{border-color:rgba(229,190,130,.65);color:#f0dfc2}
 <div class="hud"><div class="brand">RAILSCAPE <span style="color:#728087">/ THE LIVING RAILWAY</span></div><div class="subtitle">A MOVING COLLECTION OF RAILWAY ICONS</div></div>
 <div class="status"><strong id="traffic">LIVE RAILWAY</strong><span id="counter">0 TRAINS IN MOTION</span><br><span id="tracklabel">35 TRAINS · 9 TRACKS</span><br><span>MEAN SPEED <b id="speedValue">1.0×</b></span></div>
 <div class="caption"><div class="train-name" id="trainName">A WORLD OF RAILWAYS</div><div class="train-era" id="trainEra">35 ICONIC TRAINS · PAST AND PRESENT</div></div>
-<div class="controls"><button id="pauseBtn" type="button">Ⅱ &nbsp; PAUSE</button><button id="nextBtn" type="button">NEXT TRAIN ↗</button><button id="fullBtn" type="button">⛶ &nbsp; FULLSCREEN</button></div>
+<div class="controls"><button id="pauseBtn" type="button">Ⅱ &nbsp; PAUSE</button><label class="speed-control"><span>MEAN SPEED</span><input id="speedRange" type="range" min="0.35" max="2.5" step="0.05" value="1" aria-label="Mittlere Zuggeschwindigkeit"><output id="speedControlValue">1.00×</output></label><button id="nextBtn" type="button">NEXT TRAIN ↗</button><button id="fullBtn" type="button">⛶ &nbsp; FULLSCREEN</button></div>
 <div class="hint">SPACE PAUSE&nbsp;&nbsp;·&nbsp;&nbsp; F FULLSCREEN&nbsp;&nbsp;·&nbsp;&nbsp; +/- MEAN SPEED</div>
 <script>
 (()=>{'use strict';
@@ -180,7 +184,8 @@ function render(now){requestAnimationFrame(render);const dt=Math.min(.05,(now-la
  // Very restrained film grain, without scanlines or retro CRT treatment
  for(let i=0;i<110;i++){const x=(i*97.13+Math.floor(simTime/220)*13)%W,y=(i*53.71+Math.floor(simTime/260)*7)%H;ctx.fillStyle='rgba(204,214,207,.025)';ctx.fillRect(x,y,1,1)}
 }
-function setSpeed(v){meanSpeed=clamp(v,.35,2.5);$('speedValue').textContent=meanSpeed.toFixed(2)+'×'}
+function setSpeed(v){meanSpeed=clamp(Math.round(v*100)/100,.35,2.5);const value=meanSpeed.toFixed(2)+'×';$('speedValue').textContent=value;$('speedControlValue').textContent=value;$('speedRange').value=String(meanSpeed)}
+$('speedRange').addEventListener('input',e=>setSpeed(Number(e.target.value)));
 $('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶  RESUME':'Ⅱ  PAUSE'});
 $('nextBtn').addEventListener('click',()=>{addTrain(true);if(paused){paused=false;$('pauseBtn').textContent='Ⅱ  PAUSE'}});
 async function fullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
