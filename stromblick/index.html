@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a22">
+<title>Stromblick · OpenOBI</title>
+<style>
+:root{color-scheme:dark;--bg:#101a22;--panel:#1a2933;--muted:#9aadb8;--text:#f2f6f7;--accent:#8bd5b5;--line:#31444f;--warn:#ffd28a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#14232d,#0e171e 420px);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 22px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}h1{font-size:25px;margin:4px 0 0;letter-spacing:-.04em}.status{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #8bd5b577}.dot.off{background:var(--warn);box-shadow:none}
+.card{background:var(--panel);border:1px solid #ffffff0d;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 10px 28px #0002}.hero{padding:22px}.label{font-size:13px;color:var(--muted)}.big{font-size:clamp(38px,11vw,56px);font-weight:650;letter-spacing:-.06em;margin:8px 0 2px;font-variant-numeric:tabular-nums}.unit{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}.sub{color:var(--muted);font-size:12px;margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{font-size:28px;font-weight:650;letter-spacing:-.04em;margin-top:8px;font-variant-numeric:tabular-nums}.metric small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}h2{font-size:16px;margin:0}.seg{display:flex;background:#0e1920;border-radius:11px;padding:3px;gap:2px}.seg button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:12px}.seg button.active{background:#344a55;color:white}
+canvas{width:100%;height:190px;display:block;margin-top:10px}.chartmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}.row span:first-child{color:var(--muted)}button.primary{width:100%;border:0;border-radius:14px;padding:14px;background:var(--accent);color:#10221c;font-weight:700;font-size:15px;margin-top:4px}button.secondary{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:11px;padding:9px 12px;font-size:12px}.note{font-size:12px;line-height:1.5;color:var(--muted)}.error{color:var(--warn)}.footer{text-align:center;color:#71838d;font-size:11px;padding:14px 0 4px}
+@media(min-width:600px){.hero{padding:28px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">OpenOBI · lokales Dashboard</div><h1>Stromblick</h1></div><div class="status"><i class="dot off" id="dot"></i><span id="state">Verbinde …</span></div></header>
+<section class="card hero"><div class="label">Stromzähler · Gesamtbezug</div><div class="big" id="total">– <span class="unit">kWh</span></div><div class="sub" id="updated">Noch keine Messung</div></section>
+<div class="grid">
+<section class="card"><div class="label">Aktuelle Leistung*</div><div class="metric" id="power">– <small>W</small></div><div class="sub">aus Zählerdifferenz, rollierend</div></section>
+<section class="card"><div class="label">Heute</div><div class="metric" id="today">– <small>kWh</small></div><div class="sub">seit Tagesbeginn (lokale Zeit)</div></section>
+<section class="card"><div class="label">Letzte 7 Tage</div><div class="metric" id="week">– <small>kWh</small></div><div class="sub">aus gespeicherten Messpunkten</div></section>
+</div>
+<div class="sectionhead"><h2>Verbrauchsverlauf</h2><div class="seg" id="ranges"><button data-hours="24" class="active">24 h</button><button data-hours="168">7 T</button><button data-hours="720">30 T</button></div></div>
+<section class="card"><div class="chartmeta"><span>Verbrauch je Stunde (kWh)</span><span id="chartRange">Letzte 24 Stunden</span></div><canvas id="chart" width="700" height="230"></canvas><div class="sub" id="chartHint">Die Kurve entsteht aus den lokal gespeicherten Zählerständen.</div></section>
+<div class="sectionhead"><h2>Verbindung & Daten</h2><button class="secondary" id="refresh">Jetzt aktualisieren</button></div>
+<section class="card">
+<div class="row"><span>Gateway</span><strong>192.168.178.186</strong></div>
+<div class="row"><span>Reader</span><strong id="reader">–</strong></div>
+<div class="row"><span>Letzter Kontakt Reader</span><strong id="age">–</strong></div>
+<div class="row"><span>Messpunkte auf diesem iPhone</span><strong id="count">0</strong></div>
+<div class="row"><span>Speicherung</span><strong>Nur lokal auf diesem Gerät</strong></div>
+<p class="note" id="message">Die App speichert Zählerstände in diesem Browser. Sie synchronisiert nicht mit anderen Geräten. Messungen laufen, solange die Seite geöffnet ist; iOS pausiert Hintergrundaktivität.</p>
+<button class="primary" id="export">Messhistorie exportieren (CSV)</button>
+</section>
+<div class="footer">* Leistungswert wird aus Import-Zählerdifferenzen geschätzt. Bei grober 1-Wh-Auflösung ist eine längere Messspanne genauer.</div>
+</main>
+<script>
+(() => {
+'use strict';
+const API='http://192.168.178.186/api/readers', READER='4c8afc', DB='stromblick-openobi', STORE='samples', INTERVAL=30000;
+let db, rangeHours=24, busy=false;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(STORE,{keyPath:'t'});q.onsuccess=()=>{db=q.result;resolve()};q.onerror=()=>reject(q.error)})}
+function all(){return new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>resolve(q.result.sort((a,b)=>a.t-b.t));q.onerror=()=>reject(q.error)})}
+function put(x){return new Promise((resolve,reject)=>{const q=db.transaction(STORE,'readwrite').objectStore(STORE).put(x);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})}
+function setStatus(ok,s){$('dot').classList.toggle('off',!ok);$('state').textContent=s}
+async function poll(){
+ if(busy)return;busy=true;
+ try{
+  const c=new AbortController(), id=setTimeout(()=>c.abort(),9000);
+  const res=await fetch(API,{cache:'no-store',signal:c.signal});clearTimeout(id);
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const list=await res.json(),r=list.find(x=>x.id===READER)||list[0];
+  if(!r||r.import==null)throw Error('Kein Zählerstand in /api/readers gefunden');
+  const sample={t:Date.now(),wh:Number(r.import),reader:r.id,age:Number(r.age_s??0),rssi:r.rssi??null};
+  if(!Number.isFinite(sample.wh))throw Error('Ungültiger Zählerstand');
+  const prev=(await all()).slice(-1)[0];
+  if(!prev||prev.wh!==sample.wh||sample.t-prev.t>55000)await put(sample);
+  else if(sample.t-prev.t>=INTERVAL)await put(sample);
+  $('reader').textContent=r.id;$('age').textContent=(r.age_s??'–')+' s';
+  setStatus(true,'Live');$('updated').textContent='Aktualisiert '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('message').classList.remove('error');$('message').textContent='Direktverbindung zum Gateway aktiv. Messpunkte bleiben lokal in Safari auf diesem iPhone.';
+  await render();
+ }catch(e){setStatus(false,'Offline');$('message').classList.add('error');$('message').textContent='Abruf fehlgeschlagen: '+e.message+'. Prüfe WLAN und ob das Gateway erreichbar ist.'}
+ finally{busy=false}
+}
+function energyBetween(a,b){return Math.max(0,(b.wh-a.wh)/1000)}
+function draw(samples){
+ const cv=$('chart'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);
+ const now=Date.now(),from=now-rangeHours*3600000,pts=samples.filter(x=>x.t>=from);
+ const buckets=Math.min(48,Math.max(12,Math.ceil(rangeHours/1))), vals=Array(buckets).fill(null);
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(b.wh<a.wh)continue;const ix=Math.min(buckets-1,Math.floor(((a.t+b.t)/2-from)/(rangeHours*3600000)*buckets));if(ix>=0)vals[ix]=(vals[ix]||0)+energyBetween(a,b)}
+ const max=Math.max(.1,...vals.map(v=>v||0))*1.18, left=34,right=8,top=12,bottom=25,plotW=w-left-right,plotH=h-top-bottom;
+ ctx.font='11px -apple-system, sans-serif';ctx.strokeStyle='#31444f';ctx.fillStyle='#9aadb8';ctx.lineWidth=1;
+ for(let j=0;j<=3;j++){const y=top+plotH*j/3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(fmt(max*(1-j/3),1),2,y+4)}
+ const bw=plotW/buckets*.62;
+ vals.forEach((v,i)=>{if(v==null)return;const bh=(v/max)*plotH,x=left+(i+.5)*plotW/buckets-bw/2,y=top+plotH-bh;ctx.fillStyle='#8bd5b5';ctx.beginPath();ctx.roundRect(x,y,bw,bh,4);ctx.fill()});
+ ctx.fillStyle='#9aadb8';ctx.fillText(rangeHours===24?'vor 24 h':rangeHours===168?'vor 7 Tagen':'vor 30 Tagen',left,h-5);ctx.fillText('jetzt',w-40,h-5);
+ $('chartHint').textContent=pts.length<2?'Noch zu wenige Messpunkte für einen Verlauf. Lass die App geöffnet, damit sie Daten sammelt.':pts.length+' Messpunkte im gewählten Zeitraum · Lücken entstehen, wenn die App geschlossen oder im Hintergrund pausiert war.';
+}
+async function render(){
+ const a=await all();$('count').textContent=a.length.toLocaleString('de-DE');
+ if(!a.length)return;
+ const last=a[a.length-1];$('total').innerHTML=fmt(last.wh/1000,3)+' <span class="unit">kWh</span>';
+ const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+ const beforeToday=a.filter(x=>x.t<=start).slice(-1)[0],firstToday=a.find(x=>x.t>=start),base=beforeToday||firstToday;
+ $('today').innerHTML=(base?fmt(Math.max(0,(last.wh-base.wh)/1000),2):'–')+' <small>kWh</small>';
+ const weekStart=Date.now()-7*86400000,weekPts=a.filter(x=>x.t>=weekStart),weekBase=a.filter(x=>x.t<weekStart).slice(-1)[0]||weekPts[0];
+ $('week').innerHTML=(weekBase&&last.t-weekBase.t>60000?fmt(Math.max(0,(last.wh-weekBase.wh)/1000),2):'–')+' <small>kWh</small>';
+ const powerBase=a.filter(x=>x.t<=last.t-180000).slice(-1)[0]||a[0],dt=(last.t-powerBase.t)/1000,dwh=last.wh-powerBase.wh;
+ $('power').innerHTML=(dt>=60&&dwh>=0?fmt(dwh*3600/dt,0):'–')+' <small>W</small>';
+ $('chartRange').textContent=rangeHours===24?'Letzte 24 Stunden':rangeHours===168?'Letzte 7 Tage':'Letzte 30 Tage';
+ draw(a);
+}
+$('refresh').onclick=poll;
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('button[data-hours]');if(!b)return;rangeHours=Number(b.dataset.hours);document.querySelectorAll('#ranges button').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('export').onclick=async()=>{const a=await all(),rows=[['Zeitpunkt','Zählerstand_Wh','Zählerstand_kWh','Reader'],...a.map(x=>[new Date(x.t).toISOString(),x.wh,(x.wh/1000).toFixed(3),x.reader])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),el=document.createElement('a');el.href=url;el.download='stromblick-messhistorie.csv';el.click();URL.revokeObjectURL(url)};
+(async()=>{try{if(!('indexedDB'in window))throw Error('Lokale Speicherung wird nicht unterstützt');await openDB();await render();await poll();setInterval(poll,INTERVAL)}catch(e){setStatus(false,'Fehler');$('message').classList.add('error');$('message').textContent='Initialisierung fehlgeschlagen: '+e.message}})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+})();
+</script></body></html>
