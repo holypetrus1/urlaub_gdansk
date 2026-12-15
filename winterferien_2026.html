@@ -1,145 +1,104 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172f35">
-<title>Winterferien · 18.12.26 – 04.01.27</title>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172f35"><title>Winterferien · 18.12.26 – 04.01.27</title>
 <style>
 :root{color-scheme:light;--bg:#f3f4f1;--surface:#fff;--ink:#172e34;--muted:#758287;--line:#e4e9e6;--fix:#17765f;--fix-soft:#e4f3ed;--flex:#466ac5;--flex-soft:#edf1ff;--shadow:0 24px 70px #122b3326}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{min-height:100dvh}
-.top{max-width:1120px;margin:0 auto;padding:36px 24px 22px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64787c}
-h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.06em;line-height:1;margin:10px 0 7px;font-weight:780}
-.subtitle{margin:0;color:var(--muted);font-size:14px}
-.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.legend span{font-size:10px;letter-spacing:.08em;font-weight:850;padding:7px 10px;border-radius:999px}
-.legend .fixed{background:var(--fix-soft);color:var(--fix)}
-.legend .flexible{background:var(--flex-soft);color:var(--flex)}
-main{max-width:1120px;margin:0 auto;padding:0 24px 48px}
-.calendar{background:var(--surface);border:1px solid #e8ece8;border-radius:24px;padding:22px;box-shadow:0 12px 36px #19343b0b}
-.monthline{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}
-.monthname{font-size:13px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#43595e}
-.period{font-size:12px;color:var(--muted);font-weight:650}
-.weekdays,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.weekdays{margin-bottom:8px}
-.weekdays div{text-align:center;padding:6px 0;color:#8a9698;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.cell{min-width:0;min-height:112px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:10px 9px 9px;text-align:left;color:inherit;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;font:inherit}
-.cell:hover{transform:translateY(-2px);border-color:#b9c9c4;box-shadow:0 8px 18px #213c3c0d}
-.cell:focus-visible{outline:3px solid #9db8f5;outline-offset:2px}
-.cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
-.cell.today-range{background:#fcfdfb}
-.cell .daynum{font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.cell .monthhint{font-size:9px;color:#8c9898;font-weight:800;letter-spacing:.07em;margin-left:3px}
-.cell .label{font-size:11px;font-weight:700;line-height:1.28;color:#425459;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cell .markers{display:flex;gap:4px;margin-top:auto}
-.marker{width:7px;height:7px;border-radius:50%;display:block}
-.marker.fix{background:var(--fix)}
-.marker.flex{background:var(--flex)}
-.cell.has-fix{border-bottom:3px solid var(--fix)}
-.cell.only-flex{border-bottom:3px solid var(--flex)}
-.cell .tap{position:absolute;right:9px;top:8px;color:#a6b0ae;font-size:12px;opacity:0;transition:opacity .15s}
-.cell:hover .tap{opacity:1}
-.grid{grid-auto-rows:1fr}
-.overlay{position:fixed;inset:0;background:#0d2028a8;backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;display:flex;align-items:flex-end;justify-content:center;padding:18px}
-.overlay.open{opacity:1;visibility:visible}
-.sheet{width:min(100%,760px);max-height:min(82dvh,780px);overflow:auto;background:#fff;border-radius:26px 26px 18px 18px;box-shadow:var(--shadow);transform:translateY(calc(100% + 28px));transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:0 26px 28px;overscroll-behavior:contain}
-.overlay.open .sheet{transform:translateY(0)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100dvh}
+.top{max-width:1120px;margin:0 auto;padding:36px 24px 22px}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px}.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64787c}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.06em;line-height:1;margin:10px 0 7px;font-weight:780}.subtitle{margin:0;color:var(--muted);font-size:14px}
+.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.legend span{font-size:10px;letter-spacing:.08em;font-weight:850;padding:7px 10px;border-radius:999px}.legend .fixed{background:var(--fix-soft);color:var(--fix)}.legend .flexible{background:var(--flex-soft);color:var(--flex)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 48px}.calendar{background:var(--surface);border:1px solid #e8ece8;border-radius:24px;padding:22px;box-shadow:0 12px 36px #19343b0b}
+.monthline{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}.monthname{font-size:13px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#43595e}.period{font-size:12px;color:var(--muted);font-weight:650}
+.weekdays,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekdays{margin-bottom:8px}.weekdays div{text-align:center;padding:6px 0;color:#8a9698;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cell{min-width:0;min-height:112px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:10px 9px 9px;text-align:left;color:inherit;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;font:inherit}
+.cell:hover{transform:translateY(-2px);border-color:#b9c9c4;box-shadow:0 8px 18px #213c3c0d}.cell:focus-visible{outline:3px solid #9db8f5;outline-offset:2px}.cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.cell .daynum{font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1}.cell .monthhint{font-size:9px;color:#8c9898;font-weight:800;letter-spacing:.07em;margin-left:3px}
+.cell .label{font-size:11px;font-weight:700;line-height:1.28;color:#425459;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cell .markers{display:flex;gap:4px;margin-top:auto}.marker{width:7px;height:7px;border-radius:50%;display:block}.marker.fix{background:var(--fix)}.marker.flex{background:var(--flex)}
+.cell.has-fix{border-bottom:3px solid var(--fix)}.cell.only-flex{border-bottom:3px solid var(--flex)}.cell .tap{position:absolute;right:9px;top:8px;color:#a6b0ae;font-size:12px;opacity:0;transition:opacity .15s}.cell:hover .tap{opacity:1}.grid{grid-auto-rows:1fr}
+.overlay{position:fixed;inset:0;background:#0d2028a8;backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;display:flex;align-items:flex-end;justify-content:center;padding:18px}.overlay.open{opacity:1;visibility:visible}
+.sheet{width:min(100%,760px);max-height:min(86dvh,820px);overflow:auto;background:#fff;border-radius:26px 26px 18px 18px;box-shadow:var(--shadow);transform:translateY(calc(100% + 28px));transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:0 26px 28px;overscroll-behavior:contain}.overlay.open .sheet{transform:translateY(0)}
 .sheet-head{position:sticky;top:0;background:#fff;padding:17px 0 15px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);z-index:2}
-.grabber{width:38px;height:4px;border-radius:99px;background:#d7dfdc;margin:0 auto 13px}
-.sheet-date{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850}
-.sheet h2{font-size:clamp(23px,4vw,31px);letter-spacing:-.05em;line-height:1.1;margin:5px 0 0}
+.grabber{width:38px;height:4px;border-radius:99px;background:#d7dfdc;margin:0 auto 13px}.sheet-date{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850}.sheet h2{font-size:clamp(23px,4vw,31px);letter-spacing:-.05em;line-height:1.1;margin:5px 0 0}
 .close{border:0;background:#f0f3f1;color:#405257;width:38px;height:38px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer;flex:none}
-.details{padding-top:18px;display:grid;gap:13px}
-.detail{border-radius:17px;padding:16px 17px}
-.detail.fix{background:var(--fix-soft);color:#164d40}
-.detail.flex{background:var(--flex-soft);color:#2e4788}
-.detail.neutral{background:#f5f6f3;color:#46565a}
-.detail-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;opacity:.82}
-.detail p{margin:0;font-size:15px;line-height:1.55}
-.detail ul{margin:9px 0 0;padding-left:19px;font-size:14px;line-height:1.55}
-.detail li+li{margin-top:5px}
-@media(min-width:850px){.overlay{align-items:flex-end;padding-bottom:24px}.sheet{margin-bottom:0}}
-@media(max-width:650px){
- .top{padding:27px 15px 16px}.topline{align-items:flex-start;flex-direction:column;gap:13px}
- main{padding:0 10px 30px}.calendar{padding:12px 8px 10px;border-radius:19px}
- .monthline{padding:0 5px 0;margin-bottom:10px}
- .weekdays,.grid{gap:4px}
- .weekdays div{font-size:9px;padding:5px 0}
- .cell{min-height:83px;padding:7px 4px 6px;border-radius:10px;gap:5px}
- .cell .daynum{font-size:14px}.cell .monthhint{font-size:7px;display:block;margin:2px 0 0}
- .cell .label{font-size:9px;line-height:1.2;-webkit-line-clamp:3}
- .marker{width:6px;height:6px}
- .overlay{padding:0;align-items:flex-end}
- .sheet{border-radius:24px 24px 0 0;max-height:86dvh;padding:0 18px calc(22px + env(safe-area-inset-bottom))}
- .sheet-head{padding-top:12px}
-}
+.details{padding-top:16px;display:grid;gap:10px}.event{border:1px solid var(--line);border-left:4px solid #aeb9b6;border-radius:15px;padding:13px 15px;background:#fff}.event.fix{border-left-color:var(--fix);background:linear-gradient(90deg,var(--fix-soft),#fff 42%)}.event.flex{border-left-color:var(--flex);background:linear-gradient(90deg,var(--flex-soft),#fff 42%)}
+.eventtop{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}.time{font-size:13px;font-weight:900;letter-spacing:-.01em;color:#22383e}.type{font-size:9px;font-weight:900;letter-spacing:.1em;padding:4px 7px;border-radius:6px}.event.fix .type{background:var(--fix-soft);color:var(--fix)}.event.flex .type{background:var(--flex-soft);color:var(--flex)}
+.event h3{font-size:16px;line-height:1.25;letter-spacing:-.02em;margin:0 0 5px}.event p{font-size:13px;line-height:1.5;color:#596a6f;margin:0}.meta{font-size:12px;color:#40545a;font-weight:750;margin-top:8px}.links{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px}.links a{font-size:12px;font-weight:800;color:#315d9f;text-decoration:none}.links a:hover{text-decoration:underline}
+.emptyday{padding:18px;border-radius:15px;background:#f5f6f3;color:#69777a;font-size:14px}
+@media(max-width:650px){.top{padding:27px 15px 16px}.topline{align-items:flex-start;flex-direction:column;gap:13px}main{padding:0 10px 30px}.calendar{padding:12px 8px 10px;border-radius:19px}.monthline{padding:0 5px;margin-bottom:10px}.weekdays,.grid{gap:4px}.weekdays div{font-size:9px;padding:5px 0}.cell{min-height:83px;padding:7px 4px 6px;border-radius:10px;gap:5px}.cell .daynum{font-size:14px}.cell .monthhint{font-size:7px;display:block;margin:2px 0 0}.cell .label{font-size:9px;line-height:1.2;-webkit-line-clamp:3}.marker{width:6px;height:6px}.overlay{padding:0;align-items:flex-end}.sheet{border-radius:24px 24px 0 0;max-height:88dvh;padding:0 16px calc(22px + env(safe-area-inset-bottom))}.sheet-head{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
+</style></head>
 <body>
-<header class="top">
- <div class="topline">
-  <div><div class="kicker">Familienzeit · Berlin & Umland</div><h1>Winterferien</h1><p class="subtitle">Freitag, 18. Dezember 2026 – Montag, 4. Januar 2027</p></div>
-  <div class="legend" aria-label="Legende"><span class="fixed">● FIX · DEIN INPUT</span><span class="flexible">● FLEX · MEINE IDEE</span></div>
- </div>
-</header>
-<main>
- <section class="calendar" aria-label="Ferienkalender">
-  <div class="monthline"><div class="monthname">Dezember 2026 <span style="color:#a5b0ae">/</span> Januar 2027</div><div class="period">18 Tage</div></div>
-  <div class="weekdays"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
-  <div class="grid" id="calendarGrid"></div>
- </section>
-</main>
-<div class="overlay" id="overlay" aria-hidden="true">
- <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="grabber"></div>
-  <div class="sheet-head"><div><div class="sheet-date" id="modalDate"></div><h2 id="modalTitle"></h2></div><button class="close" id="close" type="button" aria-label="Schließen">×</button></div>
-  <div class="details" id="modalDetails"></div>
- </section>
-</div>
+<header class="top"><div class="topline"><div><div class="kicker">Familienzeit · Berlin & Umland</div><h1>Winterferien</h1><p class="subtitle">Freitag, 18. Dezember 2026 – Montag, 4. Januar 2027</p></div><div class="legend" aria-label="Legende"><span class="fixed">● FIX · DEIN INPUT</span><span class="flexible">● FLEX · MEINE IDEE</span></div></div></header>
+<main><section class="calendar" aria-label="Ferienkalender"><div class="monthline"><div class="monthname">Dezember 2026 <span style="color:#a5b0ae">/</span> Januar 2027</div><div class="period">18 Tage</div></div><div class="weekdays"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div><div class="grid" id="calendarGrid"></div></section></main>
+<div class="overlay" id="overlay" aria-hidden="true"><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="grabber"></div><div class="sheet-head"><div><div class="sheet-date" id="modalDate"></div><h2 id="modalTitle"></h2></div><button class="close" id="close" type="button" aria-label="Schließen">×</button></div><div class="details" id="modalDetails"></div></section></div>
 <script>
 const days=[
-{date:"2026-12-18",weekday:"Freitag",short:"Liquidrom",title:"Liquidrom & Solo-Zeit",kind:["fix","flex"],fix:["Lotte ist noch in der Kita – der Tag ist tagsüber für dich frei.","Du hast aktuell einen 10-€-Rabatt fürs Liquidrom. Ein Besuch ist eine mögliche Idee, noch keine feste Buchung."],flex:["Liquidrom als Hauptprogramm; danach nur bei Lust und Energie noch eine Aktivität.","Als Anschluss passen eine Kunstausstellung, URBAN NATION oder ein Kaffee-/Spaziergang am Kulturforum."]},
-{date:"2026-12-19",weekday:"Samstag",short:"Ferienstart",title:"Sanfter Ferienstart",kind:["flex"],flex:["Erst einmal in den Ferien ankommen: spielen, gemeinsam frühstücken und ohne festen Zeitdruck starten.","FLEX-Idee: Futurium als kostenloser Mitmach-Ausflug – Öffnungszeiten und mögliche Zeitfenster vorher prüfen."]},
-{date:"2026-12-20",weekday:"Sonntag",short:"Kunst",title:"Kunst & Familienzeit",kind:["flex"],flex:["FLEX-Idee: kleiner Kunst-Ausflug mit Lotte, zum Beispiel URBAN NATION (Öffnungszeiten prüfen).","Alternative: gemütlicher Zuhause-Tag mit Plätzchen, Basteln und Musik."]},
-{date:"2026-12-21",weekday:"Montag",short:"Eigentümer",title:"Ruhiger Tag & Eigentümerversammlung",kind:["fix","flex"],fix:["Abends ist Eigentümerversammlung."],flex:["Vormittags ein kurzer Kiez-Ausflug oder Spielplatz; den Nachmittag möglichst frei lassen."]},
-{date:"2026-12-22",weekday:"Dienstag",short:"Paartherapie",title:"Paartherapie",kind:["fix","flex"],fix:["13:00 Uhr Paartherapie. Oma betreut in dieser Zeit Lotte."],flex:["Den Vormittag entspannt halten. Danach je nach Energie Zeit zu zweit oder ein gemeinsames Essen."]},
-{date:"2026-12-23",weekday:"Mittwoch",short:"Einkauf",title:"Letzter Einkauf vor Weihnachten",kind:["fix","flex"],fix:["Heute ist die letzte Möglichkeit für den Einkauf vor Weihnachten."],flex:["Möglichst vormittags einkaufen. Den Nachmittag für Essensvorbereitung, Geschenke und einen ruhigen Abend freihalten."]},
-{date:"2026-12-24",weekday:"Donnerstag",short:"Heiligabend",title:"Heiligabend",kind:["fix","flex"],fix:["Ab 13:00 Uhr Weihnachten bei Onkel und Tante; abends seid ihr wieder zuhause."],flex:["Vormittag ruhig halten. Eine kleine Runde an der frischen Luft reicht völlig."]},
-{date:"2026-12-25",weekday:"Freitag",short:"Familienbesuch",title:"Weihnachtsbesuch zuhause",kind:["fix","flex"],fix:["Tante und Oma kommen zu euch nach Hause."],flex:["Keine weiteren Programmpunkte einplanen – den Tag gemütlich und offen lassen."]},
-{date:"2026-12-26",weekday:"Samstag",short:"Ausflug",title:"Kleiner Feiertags-Ausflug",kind:["flex"],flex:["FLEX-Idee: ein kinderfreundliches Museum oder Mitmach-Ort in Berlin, zum Beispiel Futurium – Feiertagsöffnung unbedingt vorher prüfen.","Bei geschlossenen Häusern: kurzer Spaziergang und danach Zuhause-Zeit."]},
-{date:"2026-12-27",weekday:"Sonntag",short:"Zuhause",title:"Erholung zuhause",kind:["flex"],flex:["Bewusster Puffertag ohne Verpflichtung: spielen, lesen, tanzen, Musik hören oder zusammen kochen.","Nur eine kleine Runde draußen, falls euch danach ist."]},
-{date:"2026-12-28",weekday:"Montag",short:"Freundin?",title:"Einkauf & möglicher Freundinnenbesuch",kind:["fix","flex"],fix:["Katrin geht ungefähr mittags einkaufen.","Du bist eventuell mit Lotte bei einer Freundin – noch nicht als sicherer Termin gesetzt."],flex:["Falls der Besuch nicht klappt: ein kurzer Ausflug in Pankow oder ein gemütlicher Tag zuhause."]},
-{date:"2026-12-29",weekday:"Dienstag",short:"ANOHA?",title:"ANOHA – nur wenn Tickets frei sind",kind:["fix","flex"],fix:["ANOHA ist häufig ausgebucht. Die Ticketverfügbarkeit soll morgens kurzfristig geprüft werden; nur mit bestätigtem Zeitfenster fest einplanen."],flex:["Wenn Tickets frei sind: ANOHA mit Lotte.","Ohne Tickets: Futurium oder ein anderer passender Mitmach-Ort als Alternative."]},
-{date:"2026-12-30",weekday:"Mittwoch",short:"Freunde kommen",title:"Freunde kommen an",kind:["fix","flex"],fix:["Zwei Erwachsene und ihre Tochter kommen zu euch und bleiben über Silvester."],flex:["Zuhause vorbereiten, Schlafplätze richten und den Abend mit unkompliziertem Essen beginnen."]},
-{date:"2026-12-31",weekday:"Donnerstag",short:"Silvester",title:"Silvester zusammen",kind:["fix","flex"],fix:["Ihr feiert Silvester gemeinsam mit den Freunden zuhause."],flex:["Ein kinderfreundlicher Nachmittag, ein vegetarisches Buffet und eine kleine frühe Feier für die Kinder."]},
-{date:"2027-01-01",weekday:"Freitag",short:"Abreise",title:"Neujahr & Abreise",kind:["fix","flex"],fix:["Die Freunde reisen heute wieder ab."],flex:["Langsamer Start ins neue Jahr. Resteessen und nur dann ein Spaziergang, wenn alle Lust haben."]},
-{date:"2027-01-02",weekday:"Samstag",short:"Umland",title:"Umland oder Museum",kind:["flex"],flex:["FLEX-Idee: ein kleiner ÖPNV-Ausflug ins Umland oder ein Kunst-/Mitmachmuseum in Berlin.","Das konkrete Ziel nach Wetter, Öffnungszeiten und Lottes Energie auswählen."]},
-{date:"2027-01-03",weekday:"Sonntag",short:"Galerie",title:"Berlinische Galerie",kind:["fix","flex"],fix:["Katrin meditiert.","Ihr habt Freikarten für die Berlinische Galerie; ein Besuch als Paar oder mit Lotte ist möglich."],flex:["Besuch als Familienausflug oder Paarzeit organisieren – je nachdem, wie ihr den Tag gestalten möchtet."]},
-{date:"2027-01-04",weekday:"Montag",short:"Ferienende",title:"Letzter Ferientag",kind:["fix","flex"],fix:["Heute ist dein letzter freier Tag."],flex:["Je nach Wetter ein kleiner Lieblingsausflug oder ein entspannter Zuhause-Abschluss mit Lotte."]}
+{date:"2026-12-18",weekday:"Freitag",short:"Liquidrom",title:"Liquidrom & Solo-Zeit",events:[
+{time:"10:00–12:00",sort:1000,type:"flex",title:"Liquidrom · 120 Minuten",description:"Dein Vorschlag mit dem vorhandenen 10-€-Rabatt. Das Zeitfenster ist mein Vorschlag. 120-Minuten-Ticket 24,50 €; abzüglich deines Rabatts effektiv 14,50 €. Sauna-Bereich optional +2,50 €.",price:"14,50 € nach Rabatt · Sauna optional +2,50 €",more:"https://www.liquidrom-berlin.de/de/info.php",maps:"https://www.google.com/maps/search/?api=1&query=Liquidrom%2C+M%C3%B6ckernstra%C3%9Fe+10%2C+Berlin"},
+{time:"16:00–16:20",sort:1600,type:"flex",title:"Kurzführung: Einführung – Maurizio Cattelan",description:"20-minütige öffentliche Einführung in der Neuen Nationalgalerie. Gute Solo-Ergänzung nach dem Liquidrom; Ausstellung „NIGHT“ läuft bis März 2027.",price:"14 € Museumseintritt für Erwachsene; unter 18 frei",more:"https://www.smb.museum/museen-einrichtungen/neue-nationalgalerie/veranstaltungen",maps:"https://www.google.com/maps/search/?api=1&query=Neue+Nationalgalerie%2C+Potsdamer+Stra%C3%9Fe+50%2C+Berlin"}]},
+{date:"2026-12-19",weekday:"Samstag",short:"Druckwerkstatt",title:"Ferienstart mit Druckkunst",events:[
+{time:"13:00–16:00",sort:1300,type:"flex",title:"Druckwerkstatt im Ephraim-Palais",description:"Familien gestalten mit Linol, Farben und Walzen eigene Drucke – geeignet ab 3 Jahren. Drop-in, Materialien und Unterstützung sind vor Ort; keine Anmeldung nötig.",price:"Eintritt und Workshop kostenlos",more:"https://www.berlin.museum/veranstaltungen/druckwerkstatt",maps:"https://www.google.com/maps/search/?api=1&query=Ephraim-Palais%2C+Poststra%C3%9Fe+16%2C+Berlin"}]},
+{date:"2026-12-20",weekday:"Sonntag",short:"BAUBAU",title:"Spielen im Gropius Bau",events:[
+{time:"10:00–12:00",sort:1000,type:"flex",title:"BAUBAU · freier Spielort für Kinder",description:"Kerstin Brätschs Spielort lädt Kinder ab 3 Jahren zum Bauen, Toben und freien Spielen ein. Für diesen Slot ist ein kostenloses Zeitfenster-Ticket nötig; Spontanplätze sind begrenzt. Alternative Slots: 12:30–15:00 oder 15:30–18:00.",price:"Kostenlos für Kinder und eine Begleitperson",more:"https://www.berlinerfestspiele.de/gropius-bau/programm/baubau/faq",maps:"https://www.google.com/maps/search/?api=1&query=Gropius+Bau%2C+Niederkirchnerstra%C3%9Fe+7%2C+Berlin"}]},
+{date:"2026-12-21",weekday:"Montag",short:"Eigentümer",title:"Ruhiger Tag & Eigentümerversammlung",events:[
+{time:"Tagsüber · offen",sort:9000,type:"flex",title:"Pufferzeit zuhause",description:"Kein weiterer Ausflug fest verplant – den Tag vor dem Abendtermin bewusst leicht halten."},
+{time:"Abends · offen",sort:9900,type:"fix",title:"Eigentümerversammlung",description:"Dein fester Termin. Die genaue Uhrzeit hast du noch nicht genannt."}]},
+{date:"2026-12-22",weekday:"Dienstag",short:"Paartherapie",title:"Paartherapie",events:[
+{time:"13:00",sort:1300,type:"fix",title:"Paartherapie",description:"Oma betreut währenddessen Lotte."}]},
+{date:"2026-12-23",weekday:"Mittwoch",short:"Einkauf",title:"Letzter Einkauf vor Weihnachten",events:[
+{time:"09:00–11:00",sort:900,type:"flex",title:"Vorgeschlagener Einkaufsblock",description:"Den letzten Einkauf möglichst vormittags erledigen; danach zuhause die Weihnachtsvorbereitungen in Ruhe abschließen."},
+{time:"Nachmittag · offen",sort:1400,type:"flex",title:"Vorbereitung zuhause",description:"Lebensmittel verstauen, Essen vorbereiten und Geschenke sortieren."}]},
+{date:"2026-12-24",weekday:"Donnerstag",short:"Heiligabend",title:"Heiligabend",events:[
+{time:"Vormittag · offen",sort:900,type:"flex",title:"Ruhiger Start",description:"Keine weiteren Verpflichtungen; wenn es passt, eine kleine Runde draußen."},
+{time:"Ab 13:00",sort:1300,type:"fix",title:"Weihnachten bei Onkel und Tante",description:"Ihr fahrt ab 13 Uhr hin und kommt abends wieder nach Hause."}]},
+{date:"2026-12-25",weekday:"Freitag",short:"Besuch",title:"Weihnachtsbesuch zuhause",events:[
+{time:"Tagsüber · offen",sort:9000,type:"fix",title:"Tante und Oma kommen zu Besuch",description:"Die genaue Ankunftszeit ist noch offen."}]},
+{date:"2026-12-26",weekday:"Samstag",short:"Parkeisenbahn",title:"Tschüss Weihnachtsmann · Wuhlheide",events:[
+{time:"10:00–12:30",sort:1000,type:"flex",title:"Sonderfahrten der Parkeisenbahn",description:"Der Weihnachtsmann fährt mit der Dampflok nach Hause. Fahrten alle 30 Minuten; Waffel- und Glühweinstand am Bahnhof Eichgestell. Wetterabhängig, bei schlechtem Wetter kann der Betrieb ausfallen. Keine Reservierung nötig.",price:"Rundfahrt: 6 € Kind · 8 € Erwachsene",more:"https://parkeisenbahn.de/index.php/veranstaltungen/tschuess-weihnachtsmann.html",maps:"https://www.google.com/maps/search/?api=1&query=Parkeisenbahn+Wuhlheide%2C+An+der+Wuhlheide+189%2C+Berlin"},
+{time:"14:00–16:30",sort:1400,type:"flex",title:"Alternative Nachmittagsfahrten",description:"Zweiter Fahrblock, falls der Vormittag nicht passt.",price:"Rundfahrt: 6 € Kind · 8 € Erwachsene",more:"https://parkeisenbahn.de/index.php/veranstaltungen/tschuess-weihnachtsmann.html",maps:"https://www.google.com/maps/search/?api=1&query=Parkeisenbahn+Wuhlheide%2C+An+der+Wuhlheide+189%2C+Berlin"}]},
+{date:"2026-12-27",weekday:"Sonntag",short:"MINSKDAY",title:"Kunst-Ausflug nach Potsdam",events:[
+{time:"10:00–19:00",sort:1000,type:"flex",title:"MINSKDAY · freier Eintritt",description:"Letzter Sonntag im Monat: freier Eintritt in alle Ausstellungen des MINSK. Ideal für einen entspannten Kunst-Ausflug nach Potsdam.",price:"Eintritt frei für alle",more:"https://dasminsk.de/kalender/4774/minskday",maps:"https://www.google.com/maps/search/?api=1&query=DAS+MINSK%2C+Max-Planck-Stra%C3%9Fe+17%2C+Potsdam"},
+{time:"14:00–17:00",sort:1400,type:"flex",title:"Drop-in-Kreativworkshop für Kinder",description:"Malen, basteln und gestalten im Foyer; für Kinder ab 3 Jahren, 3–6-Jährige in Begleitung. Materialien werden gestellt, keine Anmeldung nötig.",price:"Kostenlos",more:"https://dasminsk.de/kalender/6193/drop_in_kreativ_workshop",maps:"https://www.google.com/maps/search/?api=1&query=DAS+MINSK%2C+Max-Planck-Stra%C3%9Fe+17%2C+Potsdam"}]},
+{date:"2026-12-28",weekday:"Montag",short:"Freundin?",title:"Einkauf & möglicher Freundinnenbesuch",events:[
+{time:"Mittags · ca. 12:00",sort:1200,type:"fix",title:"Katrin geht einkaufen",description:"Deine Angabe: ungefähr zur Mittagszeit."},
+{time:"Uhrzeit offen",sort:9900,type:"fix",title:"Eventuell mit Lotte bei einer Freundin",description:"Du hattest den Besuch als Möglichkeit genannt, noch nicht als festen Termin."}]},
+{date:"2026-12-29",weekday:"Dienstag",short:"Regenbogenfisch",title:"Der Regenbogenfisch im Planetarium",events:[
+{time:"10:00–10:45",sort:1000,type:"flex",title:"Der Regenbogenfisch und seine Freunde",description:"Planetariumsfilm mit einer Reise durch Regenbogenfarben und Sternenhimmel. Ausdrücklich ab 4 Jahren – passt zu Lottes Alter.",price:"12 € regulär · 8 € ermäßigt pro Person",more:"https://www.berlin.de/tickets/vermischtes/der-regenbogenfisch-und-seine-freunde/2026-12-29-n-a-d4562d22-a54f-41ce-9728-c5eb0b893945/",maps:"https://www.google.com/maps/search/?api=1&query=Archenhold-Sternwarte%2C+Alt-Treptow+1%2C+Berlin"},
+{time:"Morgens · vor Abfahrt",sort:800,type:"fix",title:"ANOHA-Ticketcheck",description:"ANOHA bleibt Wunsch-Alternative, falls ihr lieber dorthin möchtet und ein Zeitfenster verfügbar ist. Öffnung dienstags 09:00–16:00, Eintritt frei; Online-Buchung kostet 3 € pro Warenkorb. Restkarten an der Kasse sind begrenzt.",price:"Eintritt frei · 3 € Buchungsgebühr pro Warenkorb",more:"https://anoha.de/faq",maps:"https://www.google.com/maps/search/?api=1&query=ANOHA%2C+Fromet-und-Moses-Mendelssohn-Platz%2C+Berlin"}]},
+{date:"2026-12-30",weekday:"Mittwoch",short:"Freunde",title:"Freunde kommen an",events:[
+{time:"Tagsüber · offen",sort:9000,type:"fix",title:"Ankunft der Freunde",description:"Zwei Erwachsene und ihre Tochter kommen zu euch und bleiben über Silvester."},
+{time:"Danach · offen",sort:9500,type:"flex",title:"Gemeinsam zuhause ankommen",description:"Schlafplätze vorbereiten und entspannt zusammen essen."}]},
+{date:"2026-12-31",weekday:"Donnerstag",short:"Silvester",title:"Silvester zusammen",events:[
+{time:"Abends · offen",sort:9900,type:"fix",title:"Silvester mit den Freunden",description:"Ihr feiert gemeinsam bei euch zuhause."},
+{time:"Nachmittags · offen",sort:9000,type:"flex",title:"Kinderfreundliches Vorprogramm",description:"Wenn es passt: gemeinsames Buffet vorbereiten und mit den Kindern früher anstoßen."}]},
+{date:"2027-01-01",weekday:"Freitag",short:"Abreise",title:"Neujahr & Abreise",events:[
+{time:"Uhrzeit offen",sort:9900,type:"fix",title:"Freunde reisen ab",description:"Der restliche Tag bleibt bewusst ohne festes Programm."}]},
+{date:"2027-01-02",weekday:"Samstag",short:"Druckwerkstatt",title:"Kreativ ins neue Jahr",events:[
+{time:"13:00–16:00",sort:1300,type:"flex",title:"Druckwerkstatt im Ephraim-Palais",description:"Mit Lotte ab 3 Jahren eigene farbige Linoldrucke gestalten. Papier, Karton, Farben und Walzen werden gestellt; einfach vorbeikommen.",price:"Kostenlos",more:"https://www.berlin.museum/veranstaltungen/druckwerkstatt",maps:"https://www.google.com/maps/search/?api=1&query=Ephraim-Palais%2C+Poststra%C3%9Fe+16%2C+Berlin"}]},
+{date:"2027-01-03",weekday:"Sonntag",short:"Galerie",title:"Berlinische Galerie",events:[
+{time:"10:00–18:00",sort:1000,type:"fix",title:"Berlinische Galerie · Eintrittsfreier Sonntag",description:"Eure Freikarten sind vorhanden; zusätzlich ist der Eintritt an diesem Sonntag für alle frei. Zeitfenster-Tickets werden empfohlen; vor Ort gibt es nur ein kleines Kontingent.",price:"Eintritt frei",more:"https://berlinischegalerie.de/veranstaltung/eintrittsfreier-sonntag/",maps:"https://www.google.com/maps/search/?api=1&query=Berlinische+Galerie%2C+Alte+Jakobstra%C3%9Fe+124-128%2C+Berlin"},
+{time:"Uhrzeit offen",sort:9900,type:"fix",title:"Katrin meditiert",description:"Deine Angabe für diesen Tag."}]},
+{date:"2027-01-04",weekday:"Montag",short:"Bastel-Montag",title:"Letzter Ferientag",events:[
+{time:"16:00–17:00",sort:1600,type:"flex",title:"Bastel-Montag in der Humboldt-Bibliothek",description:"Freies Basteln mit Papier für Familien; alle Altersklassen willkommen. Ein ruhiger, kostenloser Ferienabschluss.",price:"Kostenlos",more:"https://www.berlin.de/stadtbibliothek-reinickendorf/angebote/regelmaessige-veranstaltungen/artikel.1622723.php",maps:"https://www.google.com/maps/search/?api=1&query=Humboldt-Bibliothek%2C+Karolinenstra%C3%9Fe+19%2C+Berlin"}]}
 ];
-const grid=document.getElementById("calendarGrid");
-const startOffset=4; // 1. Dezember 2026 liegt Dienstag; Kalender beginnt am Montag
+const grid=document.getElementById("calendarGrid"),startOffset=4;
 for(let i=0;i<startOffset;i++){const blank=document.createElement("div");blank.className="cell empty";blank.setAttribute("aria-hidden","true");grid.append(blank)}
-const monthNames=["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"];
-days.forEach((day,index)=>{
- const d=new Date(day.date+"T12:00:00");const b=document.createElement("button");b.type="button";b.className="cell "+(day.kind.includes("fix")?"has-fix":"only-flex");b.setAttribute("aria-label",day.weekday+" "+d.toLocaleDateString("de-DE",{day:"numeric",month:"long"})+": "+day.title);
- const n=document.createElement("div");n.className="daynum";n.textContent=d.getDate();if(d.getMonth()===0){const m=document.createElement("span");m.className="monthhint";m.textContent="JAN";n.append(m)}b.append(n);
- const t=document.createElement("div");t.className="label";t.textContent=day.short;b.append(t);
- const markers=document.createElement("div");markers.className="markers";if(day.kind.includes("fix")){const m=document.createElement("i");m.className="marker fix";markers.append(m)}if(day.kind.includes("flex")){const m=document.createElement("i");m.className="marker flex";markers.append(m)}b.append(markers);
- const tap=document.createElement("span");tap.className="tap";tap.textContent="↗";b.append(tap);
- b.addEventListener("click",()=>openDay(index));grid.append(b);
-});
-const overlay=document.getElementById("overlay"),sheet=document.getElementById("sheet"),closeBtn=document.getElementById("close");
+days.forEach((day,index)=>{const d=new Date(day.date+"T12:00:00"),b=document.createElement("button");b.type="button";b.className="cell "+(day.events.some(e=>e.type==="fix")?"has-fix":"only-flex");b.setAttribute("aria-label",day.weekday+" "+d.toLocaleDateString("de-DE",{day:"numeric",month:"long"})+": "+day.title);
+const n=document.createElement("div");n.className="daynum";n.textContent=d.getDate();if(d.getMonth()===0){const m=document.createElement("span");m.className="monthhint";m.textContent="JAN";n.append(m)}b.append(n);
+const t=document.createElement("div");t.className="label";t.textContent=day.short;b.append(t);
+const markers=document.createElement("div");markers.className="markers";if(day.events.some(e=>e.type==="fix")){const m=document.createElement("i");m.className="marker fix";markers.append(m)}if(day.events.some(e=>e.type==="flex")){const m=document.createElement("i");m.className="marker flex";markers.append(m)}b.append(markers);
+const tap=document.createElement("span");tap.className="tap";tap.textContent="↗";b.append(tap);b.addEventListener("click",()=>openDay(index));grid.append(b)});
+const overlay=document.getElementById("overlay"),closeBtn=document.getElementById("close");
 function prettyDate(date,weekday){const d=new Date(date+"T12:00:00");return weekday+" · "+d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}
-function addDetail(type,label,items){if(!items||!items.length)return;const box=document.createElement("section");box.className="detail "+type;const l=document.createElement("div");l.className="detail-label";l.textContent=label;box.append(l);if(items.length===1){const p=document.createElement("p");p.textContent=items[0];box.append(p)}else{const ul=document.createElement("ul");items.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.append(li)});box.append(ul)}document.getElementById("modalDetails").append(box)}
-function openDay(index){const day=days[index];document.getElementById("modalDate").textContent=prettyDate(day.date,day.weekday);document.getElementById("modalTitle").textContent=day.title;const details=document.getElementById("modalDetails");details.innerHTML="";if(day.fix)addDetail("fix","FIX · Dein Input",day.fix);if(day.flex)addDetail("flex","FLEX · Meine Idee",day.flex);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus()}
+function openDay(index){const day=days[index];document.getElementById("modalDate").textContent=prettyDate(day.date,day.weekday);document.getElementById("modalTitle").textContent=day.title;const details=document.getElementById("modalDetails");details.innerHTML="";
+const events=[...day.events].sort((a,b)=>a.sort-b.sort);
+events.forEach(e=>{const card=document.createElement("article");card.className="event "+e.type;const top=document.createElement("div");top.className="eventtop";const time=document.createElement("span");time.className="time";time.textContent=e.time;top.append(time);const type=document.createElement("span");type.className="type";type.textContent=e.type==="fix"?"FIX · DEIN INPUT":"FLEX · MEINE IDEE";top.append(type);card.append(top);
+const h=document.createElement("h3");h.textContent=e.title;card.append(h);const p=document.createElement("p");p.textContent=e.description;card.append(p);
+if(e.price){const price=document.createElement("div");price.className="meta";price.textContent="Eintritt: "+e.price;card.append(price)}
+if(e.more||e.maps){const links=document.createElement("div");links.className="links";if(e.more){const a=document.createElement("a");a.href=e.more;a.target="_blank";a.rel="noopener";a.textContent="Veranstaltung / Tickets ↗";links.append(a)}if(e.maps){const a=document.createElement("a");a.href=e.maps;a.target="_blank";a.rel="noopener";a.textContent="Google Maps ↗";links.append(a)}card.append(links)}details.append(card)});
+if(!events.length){const p=document.createElement("div");p.className="emptyday";p.textContent="Noch kein Programmpunkt festgelegt.";details.append(p)}
+overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus()}
 function closeDay(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 closeBtn.addEventListener("click",closeDay);overlay.addEventListener("click",e=>{if(e.target===overlay)closeDay()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))closeDay()});
-</script>
-</body>
-</html>
+</script></body></html>
