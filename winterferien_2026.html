@@ -1,73 +1,145 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#153e45"><title>Winterferien 2026/27 · Familienplaner</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172f35">
+<title>Winterferien · 18.12.26 – 04.01.27</title>
 <style>
-:root{--bg:#f4f2ec;--paper:#fffefa;--ink:#203238;--muted:#69787a;--line:#e4e3dc;--fix:#176b58;--fixbg:#e4f2eb;--flex:#315eaa;--flexbg:#eaf0fb;--accent:#d87955;--shadow:0 12px 35px #243b3b12}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}header{background:linear-gradient(130deg,#173e45,#286d68);color:white;padding:44px max(22px,calc((100vw - 1120px)/2)) 34px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;opacity:.8}.hero{max-width:1120px;margin:auto}.hero h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0}.hero p{max-width:680px;color:#e3efeb;font-size:1.08rem}.dates{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #ffffff50;border-radius:999px;padding:7px 12px;font-size:.85rem}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:4px 9px;font-size:.72rem;font-weight:850;letter-spacing:.045em}.fix{background:var(--fixbg);color:var(--fix);border:1px solid #c5e1d3}.flex{background:var(--flexbg);color:var(--flex);border:1px solid #d5e0f6}.neutral{background:#f0eee7;color:#665d4d}.wrap{max-width:1120px;margin:28px auto;padding:0 20px}.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.panel,.day,.idea{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.panel{padding:20px}.panel h2,.section-title{margin:0 0 12px;letter-spacing:-.03em}.panel p{margin:8px 0;color:var(--muted)}.legendrow{display:flex;align-items:flex-start;gap:10px;margin:10px 0}.legendrow p{margin:0;font-size:.9rem}.section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.section-head p{margin:0;color:var(--muted);font-size:.9rem}.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.day{padding:18px;scroll-margin-top:16px}.daytop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.date{font-size:.78rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em}.day h3{font-size:1.22rem;letter-spacing:-.03em;margin:2px 0 9px}.day p{margin:7px 0}.day ul{margin:7px 0 0;padding-left:19px}.day li{margin:4px 0}.day.fixedday{border-left:5px solid var(--fix)}.day.flexday{border-left:5px solid var(--flex)}.small{font-size:.87rem;color:var(--muted)}.status{font-size:.74rem;font-weight:800;border-radius:99px;padding:5px 9px;background:#f1eee8;white-space:nowrap}.dayfooter{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.idea{padding:17px}.idea h3{margin:8px 0 5px}.idea p{font-size:.9rem;color:var(--muted);margin:5px 0}.idea .cost{font-size:.8rem;font-weight:800;color:var(--fix)}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.checklist label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}.checklist input{accent-color:var(--fix);width:18px;height:18px;flex:none;margin-top:2px}.checklist input:checked+span{text-decoration:line-through;color:#899393}.mealgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meal{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px}.meal b{display:block;margin-bottom:4px}.meal span{color:var(--muted);font-size:.88rem}footer{max-width:1120px;margin:38px auto;padding:0 20px 36px;color:var(--muted);font-size:.82rem}.link{color:#1b665f;font-weight:750}.note{border-radius:14px;background:#f7f1e6;padding:12px 14px;color:#66553c;font-size:.9rem;margin-top:12px}
-@media(max-width:760px){header{padding:32px 20px 26px}.wrap{padding:0 14px;margin:20px auto}.intro,.days,.ideas,.list,.mealgrid{grid-template-columns:1fr}.section-head{display:block}.day{padding:16px}.hero p{font-size:1rem}}
-@media(min-width:761px){.day.wide{grid-column:span 2}}
-</style></head>
+:root{color-scheme:light;--bg:#f3f4f1;--surface:#fff;--ink:#172e34;--muted:#758287;--line:#e4e9e6;--fix:#17765f;--fix-soft:#e4f3ed;--flex:#466ac5;--flex-soft:#edf1ff;--shadow:0 24px 70px #122b3326}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100dvh}
+.top{max-width:1120px;margin:0 auto;padding:36px 24px 22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#64787c}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.06em;line-height:1;margin:10px 0 7px;font-weight:780}
+.subtitle{margin:0;color:var(--muted);font-size:14px}
+.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend span{font-size:10px;letter-spacing:.08em;font-weight:850;padding:7px 10px;border-radius:999px}
+.legend .fixed{background:var(--fix-soft);color:var(--fix)}
+.legend .flexible{background:var(--flex-soft);color:var(--flex)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 48px}
+.calendar{background:var(--surface);border:1px solid #e8ece8;border-radius:24px;padding:22px;box-shadow:0 12px 36px #19343b0b}
+.monthline{display:flex;align-items:center;justify-content:space-between;margin:0 2px 18px}
+.monthname{font-size:13px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#43595e}
+.period{font-size:12px;color:var(--muted);font-weight:650}
+.weekdays,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekdays{margin-bottom:8px}
+.weekdays div{text-align:center;padding:6px 0;color:#8a9698;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cell{min-width:0;min-height:112px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:10px 9px 9px;text-align:left;color:inherit;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease;font:inherit}
+.cell:hover{transform:translateY(-2px);border-color:#b9c9c4;box-shadow:0 8px 18px #213c3c0d}
+.cell:focus-visible{outline:3px solid #9db8f5;outline-offset:2px}
+.cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.cell.today-range{background:#fcfdfb}
+.cell .daynum{font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.cell .monthhint{font-size:9px;color:#8c9898;font-weight:800;letter-spacing:.07em;margin-left:3px}
+.cell .label{font-size:11px;font-weight:700;line-height:1.28;color:#425459;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cell .markers{display:flex;gap:4px;margin-top:auto}
+.marker{width:7px;height:7px;border-radius:50%;display:block}
+.marker.fix{background:var(--fix)}
+.marker.flex{background:var(--flex)}
+.cell.has-fix{border-bottom:3px solid var(--fix)}
+.cell.only-flex{border-bottom:3px solid var(--flex)}
+.cell .tap{position:absolute;right:9px;top:8px;color:#a6b0ae;font-size:12px;opacity:0;transition:opacity .15s}
+.cell:hover .tap{opacity:1}
+.grid{grid-auto-rows:1fr}
+.overlay{position:fixed;inset:0;background:#0d2028a8;backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.overlay.open{opacity:1;visibility:visible}
+.sheet{width:min(100%,760px);max-height:min(82dvh,780px);overflow:auto;background:#fff;border-radius:26px 26px 18px 18px;box-shadow:var(--shadow);transform:translateY(calc(100% + 28px));transition:transform .34s cubic-bezier(.2,.8,.2,1);padding:0 26px 28px;overscroll-behavior:contain}
+.overlay.open .sheet{transform:translateY(0)}
+.sheet-head{position:sticky;top:0;background:#fff;padding:17px 0 15px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);z-index:2}
+.grabber{width:38px;height:4px;border-radius:99px;background:#d7dfdc;margin:0 auto 13px}
+.sheet-date{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850}
+.sheet h2{font-size:clamp(23px,4vw,31px);letter-spacing:-.05em;line-height:1.1;margin:5px 0 0}
+.close{border:0;background:#f0f3f1;color:#405257;width:38px;height:38px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer;flex:none}
+.details{padding-top:18px;display:grid;gap:13px}
+.detail{border-radius:17px;padding:16px 17px}
+.detail.fix{background:var(--fix-soft);color:#164d40}
+.detail.flex{background:var(--flex-soft);color:#2e4788}
+.detail.neutral{background:#f5f6f3;color:#46565a}
+.detail-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;opacity:.82}
+.detail p{margin:0;font-size:15px;line-height:1.55}
+.detail ul{margin:9px 0 0;padding-left:19px;font-size:14px;line-height:1.55}
+.detail li+li{margin-top:5px}
+@media(min-width:850px){.overlay{align-items:flex-end;padding-bottom:24px}.sheet{margin-bottom:0}}
+@media(max-width:650px){
+ .top{padding:27px 15px 16px}.topline{align-items:flex-start;flex-direction:column;gap:13px}
+ main{padding:0 10px 30px}.calendar{padding:12px 8px 10px;border-radius:19px}
+ .monthline{padding:0 5px 0;margin-bottom:10px}
+ .weekdays,.grid{gap:4px}
+ .weekdays div{font-size:9px;padding:5px 0}
+ .cell{min-height:83px;padding:7px 4px 6px;border-radius:10px;gap:5px}
+ .cell .daynum{font-size:14px}.cell .monthhint{font-size:7px;display:block;margin:2px 0 0}
+ .cell .label{font-size:9px;line-height:1.2;-webkit-line-clamp:3}
+ .marker{width:6px;height:6px}
+ .overlay{padding:0;align-items:flex-end}
+ .sheet{border-radius:24px 24px 0 0;max-height:86dvh;padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+ .sheet-head{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
-<header><div class="hero"><div class="eyebrow">Familienzeit · Berlin & ÖPNV-Umland</div><h1>Winterferien<br>ohne Ferien-Stress.</h1><p>18. Dezember 2026 – 4. Januar 2027. Viel Zuhause-Zeit, kleine Abenteuer mit Lotte und genug Luft für spontane Ideen.</p><div class="dates"><span class="pill">18 Tage im Blick</span><span class="pill">Lotte: Kita ab 19.12. geschlossen</span><span class="pill">ÖPNV statt Auto</span></div><div class="legend"><span class="tag" style="background:#e4f2eb;color:#176b58">● FIX · DEIN INPUT</span><span class="tag" style="background:#eaf0fb;color:#315eaa">✦ FLEX · MEINE IDEE</span></div></div></header>
-<main class="wrap">
-<div class="intro">
-<section class="panel"><h2>So ist der Plan gedacht</h2><p>Ein entspannter Ferienrhythmus: Zuhause-Tage sind ausdrücklich eingeplant. An den Ausflugstagen reicht ein Hauptziel – kein volles Tagesprogramm. Als Faustregel: ungefähr jeden zweiten Tag etwas mit Lotte unternehmen.</p><div class="legendrow"><span class="tag fix">FIX</span><p>Von dir genannte Termine, Verpflichtungen und Wünsche. Diese Angaben ändere ich nicht eigenmächtig.</p></div><div class="legendrow"><span class="tag flex">FLEX</span><p>Vorschläge und Platzhalter. Sie können je nach Wetter, Energie und Lust getauscht werden.</p></div></section>
-<section class="panel"><h2>Ferien-Kompass</h2><p><b>Lieblingsrichtung:</b> Museen, Kunst, Mitmach-Orte und kleine Entdeckungen.</p><p><b>Kosten:</b> kostenlos bevorzugt; FamilienPass-Angebote und Ermäßigungen zuerst prüfen.</p><p><b>ANOHA:</b> sehr beliebt und oft ausgebucht – morgens kurzfristige Ticketfreigaben checken.</p><p><b>18.12.:</b> Lotte ist noch in der Kita. Der Tag ist für deine Solo-Zeit vorgesehen.</p></section>
-</div>
-<section class="section"><div class="section-head"><div><h2 class="section-title">Tagesübersicht</h2><p>FIX bleibt FIX. FLEX ist bewusst unverbindlich.</p></div></div>
-<div class="days">
-<article class="day fixedday"><div class="daytop"><div><div class="date">Fr · 18. Dezember</div><h3>Liquidrom & Solo-Zeit</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX · DEIN INPUT</span> Lotte ist noch in der Kita. Du hast tagsüber Zeit für dich. 10-€-Rabatt fürs Liquidrom vorhanden.</p><p><span class="tag flex">FLEX · MEINE IDEE</span> Liquidrom als Hauptprogramm, danach je nach Energie eine Ausstellung oder Kaffee/Spaziergang am Kulturforum.</p><ul><li>Alternative nach dem Bad: Neue Nationalgalerie oder URBAN NATION (ab 12 Uhr).</li><li>Oder bewusst nur gutes Mittagessen und früher nach Hause.</li></ul></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">Sa · 19. Dezember</div><h3>Sanfter Ferienstart</h3></div><span class="tag flex">FLEX</span></div><p>Erst einmal ankommen: ausschlafen, spielen, gemeinsam frühstücken.</p><p><span class="tag flex">FLEX</span> Kleiner Ausflug nachmittags oder Futurium, falls Lotte Lust auf Entdecken hat. Das Futurium ist kostenlos und am Samstag geöffnet.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">So · 20. Dezember</div><h3>Kunst & Familienzeit</h3></div><span class="tag flex">FLEX</span></div><p><span class="tag flex">FLEX</span> Berlinische Galerie als Familien-Kunstsonntag; alternativ ein gemütlicher Tag zuhause mit Plätzchen und Basteln.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Mo · 21. Dezember</div><h3>Ruhiger Tag, abends Termin</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Abends Eigentümerversammlung.</p><p><span class="tag flex">FLEX</span> Vormittags kurzer Ausflug in den Kiez oder Spielplatz; Nachmittag bewusst frei lassen.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Di · 22. Dezember</div><h3>Paartherapie</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> 13:00 Paartherapie; Oma betreut Lotte.</p><p><span class="tag flex">FLEX</span> Vormittag ohne große Verpflichtung. Danach Zeit zu zweit und ggf. etwas essen gehen.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Mi · 23. Dezember</div><h3>Letzter Weihnachtseinkauf</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Letzte Gelegenheit für den Einkauf vor Weihnachten.</p><p><span class="tag flex">FLEX</span> Einkauf möglichst vormittags; nachmittags zuhause vorbereiten, Geschenke und Essen sortieren.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Do · 24. Dezember</div><h3>Heiligabend</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Ab 13:00 Weihnachten bei Onkel und Tante; abends zurück nach Hause.</p><p><span class="tag flex">FLEX</span> Vormittag ruhig halten, kleine Runde an der frischen Luft.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Fr · 25. Dezember</div><h3>Weihnachtsbesuch zuhause</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Tante und Oma kommen zu Besuch.</p><p><span class="tag flex">FLEX</span> Keine weiteren Ausflugspläne; gemütlich bleiben.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">Sa · 26. Dezember</div><h3>Feiertags-Ausflug</h3></div><span class="tag flex">FLEX</span></div><p><span class="tag flex">FLEX</span> Wenn geöffnet: Futurium (an Feiertagen Öffnungszeiten prüfen) oder ein kurzer Museumsbesuch. Sonst Spaziergang und Zuhause-Zeit.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">So · 27. Dezember</div><h3>Erholung zuhause</h3></div><span class="tag flex">FLEX</span></div><p>Freier Puffertag. Spielen, lesen, Musik und tanzen mit Lotte, vielleicht zusammen kochen.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Mo · 28. Dezember</div><h3>Besuch bei Freundin?</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Katrin geht mittags einkaufen; du eventuell mit Lotte bei einer Freundin.</p><p><span class="tag flex">FLEX</span> Den Besuch noch bestätigen; ansonsten kleiner Ausflug in Pankow.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">Di · 29. Dezember</div><h3>Ein größerer Lotte-Ausflug</h3></div><span class="tag flex">FLEX</span></div><p><span class="tag flex">FLEX</span> ANOHA als Wunschziel – nur bei bestätigtem Zeitfenster. Morgens Verfügbarkeit prüfen. Alternative: Labyrinth Kindermuseum oder Futurium.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Mi · 30. Dezember</div><h3>Freunde kommen an</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Zwei Erwachsene und ihre Tochter ziehen für Silvester bei euch ein.</p><p><span class="tag flex">FLEX</span> Zuhause vorbereiten, Betten richten, gemeinsam unkompliziert essen.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Do · 31. Dezember</div><h3>Silvester zusammen</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Silvester mit den Freunden zuhause.</p><p><span class="tag flex">FLEX</span> Kinderfreundliches Programm, frühe kleine Feier und vegetarisches Buffet.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">Fr · 1. Januar</div><h3>Neujahr & Abreise</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Freunde reisen ab.</p><p><span class="tag flex">FLEX</span> Langsamer Start ins Jahr, Resteessen, Spaziergang nur wenn alle mögen.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">Sa · 2. Januar</div><h3>Umland oder Museum</h3></div><span class="tag flex">FLEX</span></div><p><span class="tag flex">FLEX</span> Kleiner ÖPNV-Ausflug ins Umland oder ein Kunst-/Mitmachmuseum in Berlin. Wetter entscheidet.</p></article>
-<article class="day fixedday"><div class="daytop"><div><div class="date">So · 3. Januar</div><h3>Berlinische Galerie</h3></div><span class="tag fix">FIX</span></div><p><span class="tag fix">FIX</span> Katrin meditiert; Freikarten für die Berlinische Galerie sind vorhanden, Besuch als Paar oder Familie möglich.</p><p><span class="tag flex">FLEX</span> Besuch als Familienausflug oder Paarzeit organisieren.</p></article>
-<article class="day flexday"><div class="daytop"><div><div class="date">Mo · 4. Januar</div><h3>Ferienabschluss</h3></div><span class="tag flex">FLEX</span></div><p>Letzter freier Tag. Je nach Wetter ein kleiner Lieblingsausflug, sonst Zuhause-Tag mit gemeinsamem Abschlussritual.</p></article>
-</div></section>
-<section class="section"><div class="section-head"><div><h2 class="section-title">Ausflugs-Baukasten</h2><p>Flexible Ziele – vor dem Losfahren Öffnungszeiten und Tickets prüfen.</p></div></div>
-<div class="ideas">
-<article class="idea"><span class="tag flex">FLEX · KUNST</span><h3>URBAN NATION</h3><p>Street Art, große Wandbilder und Installationen. Kostenlos; gut mit einem Spaziergang durch Schöneberg kombinierbar.</p><p class="cost">Eintritt frei</p><a class="link" href="https://urban-nation.com/" target="_blank" rel="noopener">Website & Besuchsinfo ↗</a></article>
-<article class="idea"><span class="tag flex">FLEX · INTERAKTIV</span><h3>Futurium</h3><p>Mitmach-Ausstellung zu Mensch, Natur und Technik. Kinderbereich; für Lotte gut geeignet. Eintritt frei.</p><p class="cost">Eintritt frei</p><a class="link" href="https://futurium.de/de/besuch" target="_blank" rel="noopener">Öffnungszeiten ↗</a></article>
-<article class="idea"><span class="tag flex">FLEX · KINDERWELT</span><h3>ANOHA</h3><p>Große Spiel- und Erlebniswelt. Häufig ausgebucht: nur mit bestätigtem Zeitfenster einplanen; morgens Verfügbarkeit prüfen.</p><p class="cost">Eintritt frei · Zeitfenster nötig</p><a class="link" href="https://anoha.de/" target="_blank" rel="noopener">Tickets & Buchung ↗</a></article>
-<article class="idea"><span class="tag flex">FLEX · EXPERIMENT</span><h3>Science Center Spectrum</h3><p>Viele Experimente zum Ausprobieren. Gut für einen Regentag; FamilienPass-Angebote und Eintrittspreise prüfen.</p><p class="cost">Eintritt kostenpflichtig · Ermäßigung prüfen</p><a class="link" href="https://technikmuseum.berlin/" target="_blank" rel="noopener">Besuchsinfo ↗</a></article>
-<article class="idea"><span class="tag flex">FLEX · SPIELEN</span><h3>Labyrinth Kindermuseum</h3><p>Mitmach-Ausstellungen für Kinder, gut für Lottes Alter. Öffnungstage und FamilienPass-Vorteile prüfen.</p><p class="cost">Eintritt kostenpflichtig</p><a class="link" href="https://www.labyrinth-kindermuseum.de/" target="_blank" rel="noopener">Programm ↗</a></article>
-<article class="idea"><span class="tag flex">FLEX · ENTDECKEN</span><h3>ÖPNV-Umland</h3><p>Kurzer Ausflug nach Potsdam oder in einen Wald-/Seen-Ort. Ziel nach Wetter, Tageslicht und Lottes Energie auswählen.</p><p class="cost">ÖPNV-Kosten prüfen</p><a class="link" href="https://www.vbb.de/fahrinfo/" target="_blank" rel="noopener">Verbindungen ↗</a></article>
-</div><div class="note">FamilienPass-Hinweis: Bei jedem kostenpflichtigen Ziel zuerst im Berliner FamilienPass nach konkretem Rabatt, Gratis-Eintritt oder Aktionszeitraum schauen. Die jeweilige Ermäßigung ist hier noch nicht als bestätigt eingetragen.</div></section>
-<section class="section"><div class="section-head"><div><h2 class="section-title">To-dos & Vorbereitung</h2><p>Abhakbar – bleibt lokal im Browser gespeichert.</p></div></div>
-<div class="list">
-<section class="panel checklist"><h3>Vor Weihnachten</h3>
-<label><input type="checkbox"><span>23.12. Einkaufsliste und Vorräte prüfen</span></label>
-<label><input type="checkbox"><span>Weihnachtsessen und Beiträge für 24./25. abstimmen</span></label>
-<label><input type="checkbox"><span>Geschenke einpacken und Besuch vorbereiten</span></label>
-<label><input type="checkbox"><span>Liquidrom-Rabatt und Buchungsbedingungen prüfen</span></label>
-</section>
-<section class="panel checklist"><h3>Ferien & Silvester</h3>
-<label><input type="checkbox"><span>ANOHA-Ticketseite morgens prüfen</span></label>
-<label><input type="checkbox"><span>FamilienPass-Angebote für Ausflugsziele prüfen</span></label>
-<label><input type="checkbox"><span>Freunde: Schlafplätze und Ankunft am 30. abstimmen</span></label>
-<label><input type="checkbox"><span>Vegetarisches Silvester-Buffet planen</span></label>
-</section></div></section>
-<section class="section"><div class="section-head"><div><h2 class="section-title">Essensideen</h2><p>Vegetarisch, unkompliziert und gut vorzubereiten – noch kein verbindlicher Speiseplan.</p></div></div>
-<div class="mealgrid">
-<div class="meal"><b>Frühstück & Snacks</b><span>Hafer-Pancakes, Joghurt/Quark mit Beeren, Obstteller, Rohkost und Dips.</span></div>
-<div class="meal"><b>Alltag zuhause</b><span>Ofengemüse mit Feta, Pasta mit Linsen-Tomatensauce, Kartoffel-Blech mit Kräuterquark.</span></div>
-<div class="meal"><b>Silvester mit Freunden</b><span>Ofen-Feta, Hummus, Falafel, Salate, Brot, Gemüsesticks und ein kinderfreundliches Dessert.</span></div>
-</div></section>
+<header class="top">
+ <div class="topline">
+  <div><div class="kicker">Familienzeit · Berlin & Umland</div><h1>Winterferien</h1><p class="subtitle">Freitag, 18. Dezember 2026 – Montag, 4. Januar 2027</p></div>
+  <div class="legend" aria-label="Legende"><span class="fixed">● FIX · DEIN INPUT</span><span class="flexible">● FLEX · MEINE IDEE</span></div>
+ </div>
+</header>
+<main>
+ <section class="calendar" aria-label="Ferienkalender">
+  <div class="monthline"><div class="monthname">Dezember 2026 <span style="color:#a5b0ae">/</span> Januar 2027</div><div class="period">18 Tage</div></div>
+  <div class="weekdays"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
+  <div class="grid" id="calendarGrid"></div>
+ </section>
 </main>
-<footer>Stand: 15.12.2026 · Planungsversion 1 · Fixe Termine stammen aus deinen Angaben; flexible Vorschläge sind Ideen und keine Buchungen. Öffnungszeiten, Ticketverfügbarkeit, FamilienPass-Konditionen und Wetter vor dem Besuch aktuell prüfen.</footer>
+<div class="overlay" id="overlay" aria-hidden="true">
+ <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="grabber"></div>
+  <div class="sheet-head"><div><div class="sheet-date" id="modalDate"></div><h2 id="modalTitle"></h2></div><button class="close" id="close" type="button" aria-label="Schließen">×</button></div>
+  <div class="details" id="modalDetails"></div>
+ </section>
+</div>
 <script>
-document.querySelectorAll('.checklist input').forEach((el,i)=>{const k='winter26-task-'+i;el.checked=localStorage.getItem(k)==='1';el.addEventListener('change',()=>localStorage.setItem(k,el.checked?'1':'0'))});
-</script></body></html>
+const days=[
+{date:"2026-12-18",weekday:"Freitag",short:"Liquidrom",title:"Liquidrom & Solo-Zeit",kind:["fix","flex"],fix:["Lotte ist noch in der Kita – der Tag ist tagsüber für dich frei.","Du hast aktuell einen 10-€-Rabatt fürs Liquidrom. Ein Besuch ist eine mögliche Idee, noch keine feste Buchung."],flex:["Liquidrom als Hauptprogramm; danach nur bei Lust und Energie noch eine Aktivität.","Als Anschluss passen eine Kunstausstellung, URBAN NATION oder ein Kaffee-/Spaziergang am Kulturforum."]},
+{date:"2026-12-19",weekday:"Samstag",short:"Ferienstart",title:"Sanfter Ferienstart",kind:["flex"],flex:["Erst einmal in den Ferien ankommen: spielen, gemeinsam frühstücken und ohne festen Zeitdruck starten.","FLEX-Idee: Futurium als kostenloser Mitmach-Ausflug – Öffnungszeiten und mögliche Zeitfenster vorher prüfen."]},
+{date:"2026-12-20",weekday:"Sonntag",short:"Kunst",title:"Kunst & Familienzeit",kind:["flex"],flex:["FLEX-Idee: kleiner Kunst-Ausflug mit Lotte, zum Beispiel URBAN NATION (Öffnungszeiten prüfen).","Alternative: gemütlicher Zuhause-Tag mit Plätzchen, Basteln und Musik."]},
+{date:"2026-12-21",weekday:"Montag",short:"Eigentümer",title:"Ruhiger Tag & Eigentümerversammlung",kind:["fix","flex"],fix:["Abends ist Eigentümerversammlung."],flex:["Vormittags ein kurzer Kiez-Ausflug oder Spielplatz; den Nachmittag möglichst frei lassen."]},
+{date:"2026-12-22",weekday:"Dienstag",short:"Paartherapie",title:"Paartherapie",kind:["fix","flex"],fix:["13:00 Uhr Paartherapie. Oma betreut in dieser Zeit Lotte."],flex:["Den Vormittag entspannt halten. Danach je nach Energie Zeit zu zweit oder ein gemeinsames Essen."]},
+{date:"2026-12-23",weekday:"Mittwoch",short:"Einkauf",title:"Letzter Einkauf vor Weihnachten",kind:["fix","flex"],fix:["Heute ist die letzte Möglichkeit für den Einkauf vor Weihnachten."],flex:["Möglichst vormittags einkaufen. Den Nachmittag für Essensvorbereitung, Geschenke und einen ruhigen Abend freihalten."]},
+{date:"2026-12-24",weekday:"Donnerstag",short:"Heiligabend",title:"Heiligabend",kind:["fix","flex"],fix:["Ab 13:00 Uhr Weihnachten bei Onkel und Tante; abends seid ihr wieder zuhause."],flex:["Vormittag ruhig halten. Eine kleine Runde an der frischen Luft reicht völlig."]},
+{date:"2026-12-25",weekday:"Freitag",short:"Familienbesuch",title:"Weihnachtsbesuch zuhause",kind:["fix","flex"],fix:["Tante und Oma kommen zu euch nach Hause."],flex:["Keine weiteren Programmpunkte einplanen – den Tag gemütlich und offen lassen."]},
+{date:"2026-12-26",weekday:"Samstag",short:"Ausflug",title:"Kleiner Feiertags-Ausflug",kind:["flex"],flex:["FLEX-Idee: ein kinderfreundliches Museum oder Mitmach-Ort in Berlin, zum Beispiel Futurium – Feiertagsöffnung unbedingt vorher prüfen.","Bei geschlossenen Häusern: kurzer Spaziergang und danach Zuhause-Zeit."]},
+{date:"2026-12-27",weekday:"Sonntag",short:"Zuhause",title:"Erholung zuhause",kind:["flex"],flex:["Bewusster Puffertag ohne Verpflichtung: spielen, lesen, tanzen, Musik hören oder zusammen kochen.","Nur eine kleine Runde draußen, falls euch danach ist."]},
+{date:"2026-12-28",weekday:"Montag",short:"Freundin?",title:"Einkauf & möglicher Freundinnenbesuch",kind:["fix","flex"],fix:["Katrin geht ungefähr mittags einkaufen.","Du bist eventuell mit Lotte bei einer Freundin – noch nicht als sicherer Termin gesetzt."],flex:["Falls der Besuch nicht klappt: ein kurzer Ausflug in Pankow oder ein gemütlicher Tag zuhause."]},
+{date:"2026-12-29",weekday:"Dienstag",short:"ANOHA?",title:"ANOHA – nur wenn Tickets frei sind",kind:["fix","flex"],fix:["ANOHA ist häufig ausgebucht. Die Ticketverfügbarkeit soll morgens kurzfristig geprüft werden; nur mit bestätigtem Zeitfenster fest einplanen."],flex:["Wenn Tickets frei sind: ANOHA mit Lotte.","Ohne Tickets: Futurium oder ein anderer passender Mitmach-Ort als Alternative."]},
+{date:"2026-12-30",weekday:"Mittwoch",short:"Freunde kommen",title:"Freunde kommen an",kind:["fix","flex"],fix:["Zwei Erwachsene und ihre Tochter kommen zu euch und bleiben über Silvester."],flex:["Zuhause vorbereiten, Schlafplätze richten und den Abend mit unkompliziertem Essen beginnen."]},
+{date:"2026-12-31",weekday:"Donnerstag",short:"Silvester",title:"Silvester zusammen",kind:["fix","flex"],fix:["Ihr feiert Silvester gemeinsam mit den Freunden zuhause."],flex:["Ein kinderfreundlicher Nachmittag, ein vegetarisches Buffet und eine kleine frühe Feier für die Kinder."]},
+{date:"2027-01-01",weekday:"Freitag",short:"Abreise",title:"Neujahr & Abreise",kind:["fix","flex"],fix:["Die Freunde reisen heute wieder ab."],flex:["Langsamer Start ins neue Jahr. Resteessen und nur dann ein Spaziergang, wenn alle Lust haben."]},
+{date:"2027-01-02",weekday:"Samstag",short:"Umland",title:"Umland oder Museum",kind:["flex"],flex:["FLEX-Idee: ein kleiner ÖPNV-Ausflug ins Umland oder ein Kunst-/Mitmachmuseum in Berlin.","Das konkrete Ziel nach Wetter, Öffnungszeiten und Lottes Energie auswählen."]},
+{date:"2027-01-03",weekday:"Sonntag",short:"Galerie",title:"Berlinische Galerie",kind:["fix","flex"],fix:["Katrin meditiert.","Ihr habt Freikarten für die Berlinische Galerie; ein Besuch als Paar oder mit Lotte ist möglich."],flex:["Besuch als Familienausflug oder Paarzeit organisieren – je nachdem, wie ihr den Tag gestalten möchtet."]},
+{date:"2027-01-04",weekday:"Montag",short:"Ferienende",title:"Letzter Ferientag",kind:["fix","flex"],fix:["Heute ist dein letzter freier Tag."],flex:["Je nach Wetter ein kleiner Lieblingsausflug oder ein entspannter Zuhause-Abschluss mit Lotte."]}
+];
+const grid=document.getElementById("calendarGrid");
+const startOffset=4; // 1. Dezember 2026 liegt Dienstag; Kalender beginnt am Montag
+for(let i=0;i<startOffset;i++){const blank=document.createElement("div");blank.className="cell empty";blank.setAttribute("aria-hidden","true");grid.append(blank)}
+const monthNames=["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"];
+days.forEach((day,index)=>{
+ const d=new Date(day.date+"T12:00:00");const b=document.createElement("button");b.type="button";b.className="cell "+(day.kind.includes("fix")?"has-fix":"only-flex");b.setAttribute("aria-label",day.weekday+" "+d.toLocaleDateString("de-DE",{day:"numeric",month:"long"})+": "+day.title);
+ const n=document.createElement("div");n.className="daynum";n.textContent=d.getDate();if(d.getMonth()===0){const m=document.createElement("span");m.className="monthhint";m.textContent="JAN";n.append(m)}b.append(n);
+ const t=document.createElement("div");t.className="label";t.textContent=day.short;b.append(t);
+ const markers=document.createElement("div");markers.className="markers";if(day.kind.includes("fix")){const m=document.createElement("i");m.className="marker fix";markers.append(m)}if(day.kind.includes("flex")){const m=document.createElement("i");m.className="marker flex";markers.append(m)}b.append(markers);
+ const tap=document.createElement("span");tap.className="tap";tap.textContent="↗";b.append(tap);
+ b.addEventListener("click",()=>openDay(index));grid.append(b);
+});
+const overlay=document.getElementById("overlay"),sheet=document.getElementById("sheet"),closeBtn=document.getElementById("close");
+function prettyDate(date,weekday){const d=new Date(date+"T12:00:00");return weekday+" · "+d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}
+function addDetail(type,label,items){if(!items||!items.length)return;const box=document.createElement("section");box.className="detail "+type;const l=document.createElement("div");l.className="detail-label";l.textContent=label;box.append(l);if(items.length===1){const p=document.createElement("p");p.textContent=items[0];box.append(p)}else{const ul=document.createElement("ul");items.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.append(li)});box.append(ul)}document.getElementById("modalDetails").append(box)}
+function openDay(index){const day=days[index];document.getElementById("modalDate").textContent=prettyDate(day.date,day.weekday);document.getElementById("modalTitle").textContent=day.title;const details=document.getElementById("modalDetails");details.innerHTML="";if(day.fix)addDetail("fix","FIX · Dein Input",day.fix);if(day.flex)addDetail("flex","FLEX · Meine Idee",day.flex);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";closeBtn.focus()}
+function closeDay(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+closeBtn.addEventListener("click",closeDay);overlay.addEventListener("click",e=>{if(e.target===overlay)closeDay()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))closeDay()});
+</script>
+</body>
+</html>
